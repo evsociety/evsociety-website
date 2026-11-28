@@ -37,6 +37,14 @@ export interface CompetitionAwardDocument {
     thumbnail?: string | null;
 }
 
+/** A year's photo gallery, linked from the landing page's team platform section */
+export interface CompetitionGallery {
+    year: number;
+    href: string;
+    title: string;
+    text: string;
+}
+
 export interface CompetitionDefinition {
     id: string;
     slug: string;
@@ -97,6 +105,8 @@ export interface CompetitionDefinition {
      * year and team code takes their place.
      */
     publishedTeams?: PublicTeam[];
+    /** Photo galleries by year; each adds a Gallery entry beside the winners journeys */
+    galleries?: CompetitionGallery[];
     copy: {
         heroEyebrow: string;
         registerSubtitle: string;

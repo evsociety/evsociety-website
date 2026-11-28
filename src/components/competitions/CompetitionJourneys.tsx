@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Award, ClipboardPen, FileBadge, Info, Users } from 'lucide-react';
+import { ArrowRight, Award, ClipboardPen, FileBadge, Images, Info, Users } from 'lucide-react';
 import type { CompetitionDefinition } from '@/config/competitions';
 import { competitionPaths } from '@/config/competitions';
 
@@ -34,6 +34,26 @@ export default function CompetitionJourneys({ competition, headingLevel = 'h3' }
                     </li>
                 ))}
             </ul>
+            {competition.galleries?.map((gallery) => (
+                <Link
+                    key={gallery.year}
+                    href={gallery.href}
+                    className="group mt-4 flex flex-col gap-5 rounded-2xl border border-gray-200 bg-white p-6 transition-shadow hover:shadow-md motion-reduce:transition-none sm:flex-row sm:items-center sm:justify-between"
+                >
+                    <div className="flex items-start gap-4">
+                        <Images className="mt-0.5 h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
+                        <div>
+                            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{gallery.year}</p>
+                            <Heading className="mt-1 text-lg font-bold">{gallery.title}</Heading>
+                            <p className="mt-1 text-sm leading-relaxed text-gray-600">{gallery.text}</p>
+                        </div>
+                    </div>
+                    <span className="btn-primary min-h-11 shrink-0 self-start sm:self-auto">
+                        Gallery
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+                    </span>
+                </Link>
+            ))}
             <div className="mt-5 flex flex-col gap-3 rounded-2xl bg-off-white p-5 text-sm leading-relaxed text-gray-600 sm:flex-row sm:items-start sm:justify-between">
                 <p className="flex gap-2.5">
                     <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />

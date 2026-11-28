@@ -88,6 +88,14 @@ export const INSPACE_COMPETITION: CompetitionDefinition = {
     },
     directories: { participants: true, winners: true },
     publishedTeams: SPACE_PROGRAM.awards.flatMap((award) => (award.winner ? [recipientTeam(award.id, award.winner)] : [])),
+    galleries: [
+        {
+            year: 2026,
+            href: `${SPACE_PROGRAM.href}/2026/gallery`,
+            title: 'Moments of Innovation',
+            text: 'Photographs and stories from the 2026 finale in Kushinagar, shared by students, teams, institutions and organisers.',
+        },
+    ],
     awards: {
         heading: 'EV Society Innovation Awards 2026',
         intro: 'EV Society’s proposed innovation awards for the winning CAN-7USAT and Model Rocketry teams.',
