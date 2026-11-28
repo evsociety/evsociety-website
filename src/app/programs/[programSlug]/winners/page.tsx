@@ -98,7 +98,7 @@ export default async function WinnersPage({ params }: CompetitionPageProps) {
                     </ul>
                 </div>
             </section>
-            <AwardsSection competition={competition} awards={data.awards} />
+            <AwardsSection competition={competition} awards={data.awards} teams={data.teams} />
         </div>
     );
 }

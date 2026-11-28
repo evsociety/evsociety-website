@@ -2,8 +2,9 @@
 
 import { useRef } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Download, Eye, FileText, FileX2, X } from 'lucide-react';
-import type { PublicAward } from '@/lib/competitions/model';
+import type { PublicAward, PublicImage } from '@/lib/competitions/model';
 import { GA4_EVENTS } from '@/data/analytics/events';
 import { trackEvent } from '@/utils/analytics/ga4';
 
@@ -13,10 +14,18 @@ const STATUS_STYLE: Record<PublicAward['status'], string> = {
     Awarded: 'bg-amber-50 text-amber-900 ring-amber-300',
 };
 
+export interface AwardRecipientSummary {
+    name: string;
+    href: string;
+    photo: PublicImage | null;
+}
+
 // An award document card. Actions appear only for a document the administrator published;
 // otherwise the card says the document is not available yet, with no broken link.
-export default function AwardPDFCard({ award, categoryLabel, competitionId = '', orientation = 'vertical' }: { award: PublicAward; categoryLabel: string; competitionId?: string; orientation?: 'vertical' | 'horizontal' }) {
+// With a verified recipient, the card names the team and shows its approved group photograph.
+export default function AwardPDFCard({ award, categoryLabel, competitionId = '', orientation = 'vertical', recipient = null }: { award: PublicAward; categoryLabel: string; competitionId?: string; orientation?: 'vertical' | 'horizontal'; recipient?: AwardRecipientSummary | null }) {
     const horizontal = orientation === 'horizontal';
+    const photo = recipient?.photo ?? null;
     const dialog = useRef<HTMLDialogElement>(null);
     const doc = award.document;
     const analytics = { competition_id: competitionId, competition_year: award.year ?? undefined, category: award.categoryId, content_type: 'award_pdf' as const };
@@ -30,8 +39,21 @@ export default function AwardPDFCard({ award, categoryLabel, competitionId = '',
     const titleId = `award-${award.awardId}`;
     return (
         <article aria-labelledby={titleId} className={`flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm ${horizontal ? 'sm:flex-row' : ''}`}>
-            <div className={`relative bg-off-white ${horizontal ? 'aspect-[4/3] sm:aspect-auto sm:w-52 sm:shrink-0' : 'aspect-[4/3]'}`}>
-                {award.thumbnailUrl ? (
+            <div
+                className={`relative bg-off-white ${photo
+                    ? horizontal ? 'aspect-[3/2] sm:aspect-auto sm:w-80 sm:shrink-0 lg:w-96' : 'aspect-[3/2]'
+                    : horizontal ? 'aspect-[4/3] sm:aspect-auto sm:w-52 sm:shrink-0' : 'aspect-[4/3]'}`}
+            >
+                {photo ? (
+                    <Image
+                        src={photo.url}
+                        alt={photo.alt}
+                        fill
+                        quality={85}
+                        sizes={horizontal ? '(min-width: 1024px) 384px, (min-width: 640px) 320px, 100vw' : '(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw'}
+                        className="object-cover"
+                    />
+                ) : award.thumbnailUrl ? (
                     <Image src={award.thumbnailUrl} alt={`First page of ${award.title}`} fill unoptimized className="object-contain p-4" />
                 ) : (
                     <div aria-hidden="true" className="absolute inset-0 grid place-items-center p-6">
@@ -52,6 +74,12 @@ export default function AwardPDFCard({ award, categoryLabel, competitionId = '',
                     <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ${STATUS_STYLE[award.status]}`}>{award.status}</span>
                 </div>
                 <h3 id={titleId} className="mt-4 text-xl font-bold leading-snug">{award.title}</h3>
+                {recipient && (
+                    <p className="mt-2 text-gray-600">
+                        Awarded to{' '}
+                        <Link href={recipient.href} className="rounded font-semibold text-primary hover:underline">{recipient.name}</Link>
+                    </p>
+                )}
                 {doc ? (
                     <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row">
                         <a href={doc.viewUrl} target="_blank" rel="noopener noreferrer" onClick={openViewer} className="btn-primary min-h-11 flex-1">

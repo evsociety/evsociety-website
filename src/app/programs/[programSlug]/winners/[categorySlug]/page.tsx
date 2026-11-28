@@ -175,7 +175,7 @@ export default async function CategoryWinnersPage({ params }: Props) {
                     </Link>
                 </nav>
             </div>
-            <AwardsSection competition={competition} awards={awards} heading="Innovation award" sectionId="award" />
+            <AwardsSection competition={competition} awards={awards} heading="Innovation award" sectionId="award" teams={winners} />
         </div>
     );
 }
