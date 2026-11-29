@@ -52,6 +52,13 @@
   --animate-slide-up: slide-up 0.5s ease-out;
   /* Duration is set inline by the component using it */
   --animate-countdown: countdown linear forwards;
+  /* Bottom sheets rising from the bottom edge (gallery filters on phones) */
+  --animate-sheet-up: sheet-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
 }
 
 @keyframes countdown {

@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
+    "test:mobile": "node tests/e2e/mobile-acceptance.mjs",
     "competitions:dev-admin": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/competition-dev-admin.mjs",
     "competitions:import": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/competition-import-team.mjs",
     "gallery": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gallery-ingest.mjs"

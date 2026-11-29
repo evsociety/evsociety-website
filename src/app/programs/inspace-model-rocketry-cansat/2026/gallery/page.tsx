@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
+import { getImageProps } from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Mail, Megaphone } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, ChevronLeft, Mail, Megaphone } from 'lucide-react';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
+import ExpandableText from '@/components/ui/ExpandableText';
 import KeepCanSatTogether from '@/components/programs/KeepCanSatTogether';
 import GalleryExplorer from '@/components/gallery/GalleryExplorer';
 import GalleryImage from '@/components/gallery/GalleryImage';
+import HeroCarousel from '@/components/gallery/HeroCarousel';
+import ShareButton from '@/components/gallery/ShareButton';
 import { getGallery2026 } from '@/lib/gallery/data';
 import { TOPIC_LABELS, type GPhoto } from '@/lib/gallery/types';
 import { CONTACT, SITE_URL } from '@/config/site';
@@ -103,30 +107,51 @@ export default function Gallery2026Page() {
 
             {/* Hero */}
             <section className="relative overflow-hidden bg-navy text-white" aria-labelledby="gallery-title">
-                <div className="container-custom py-12 lg:py-16">
-                    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Programs', href: '/programs' }, { label: 'IN-SPACe Model Rocketry/CAN-7USAT', href: SPACE_PROGRAM.href }, { label: '2026 Gallery' }]} />
-                    <div className="mt-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                {/* Phones and tablets: a compact title bar with Back and Share in place of the breadcrumbs */}
+                <div className="container-custom flex h-14 items-center justify-between gap-2 lg:hidden">
+                    <Link href={SPACE_PROGRAM.href} className="-ml-2 inline-flex min-h-11 items-center gap-0.5 rounded-full pl-1 pr-3 text-sm font-semibold text-slate-200 hover:text-white">
+                        <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                        Program
+                        <span className="sr-only">: back to the IN-SPACe Model Rocketry/CAN-7USAT program</span>
+                    </Link>
+                    <p className="truncate text-sm font-semibold text-white" aria-hidden="true">2026 Gallery</p>
+                    <ShareButton title={TITLE} text={`Moments of Innovation: photographs from the ${COMPETITION}.`} className="-mr-2 grid h-11 w-11 place-items-center rounded-full text-slate-200 hover:bg-white/10 hover:text-white" />
+                </div>
+
+                {/* Phones and tablets: the approved photographs, one at a time, swiped by hand (no autoplay).
+                    Optimised through next/image; desktop shows the mosaic below instead. */}
+                {hero.length === 3 && (
+                    <HeroCarousel
+                        slides={hero.map((photo) => ({ photo, img: getImageProps({ src: photo.src, alt: photo.alt, fill: true, quality: 80, sizes: '(min-width: 640px) 976px, 100vw' }).props }))}
+                    />
+                )}
+
+                <div className="container-custom pb-10 pt-4 sm:pb-12 lg:py-16">
+                    <div className="hidden lg:block">
+                        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Programs', href: '/programs' }, { label: 'IN-SPACe Model Rocketry/CAN-7USAT', href: SPACE_PROGRAM.href }, { label: '2026 Gallery' }]} />
+                    </div>
+                    <div className="grid items-center gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-12">
                         <div className="lg:col-span-5">
                             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-300">EV SOCIETY™ | 2026 GALLERY</p>
-                            <h1 id="gallery-title" className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+                            <h1 id="gallery-title" className="mt-3 text-[2.125rem] font-extrabold leading-[1.05] tracking-tight text-white sm:mt-5 sm:text-5xl lg:text-[3.5rem]">
                                 Moments of Innovation
                             </h1>
-                            <p className="mt-5 text-lg font-semibold leading-snug text-primary-300 sm:text-xl">
+                            <p className="mt-3 text-[1.0625rem] font-semibold leading-snug text-primary-300 sm:mt-5 sm:text-xl">
                                 <KeepCanSatTogether text={COMPETITION} />
                             </p>
-                            <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-200">
+                            <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-200 sm:mt-5 sm:text-lg">
                                 Celebrating the passion, perseverance, engineering excellence and achievements of India&apos;s next generation of space innovators.
                             </p>
-                            <p className="mt-6 flex items-center gap-3 text-sm font-semibold tracking-wide text-gold-300">
+                            <p className="mt-4 flex items-center gap-3 text-sm font-semibold tracking-wide text-gold-300 sm:mt-6">
                                 <span aria-hidden="true" className="h-px w-8 bg-gold-300" />
                                 Engineering. Exploration. Excellence.
                             </p>
-                            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                            <div className="mt-6 flex flex-col gap-2.5 sm:mt-9 sm:flex-row sm:flex-wrap sm:gap-3">
                                 <a href="#explore" className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300 motion-reduce:transition-none">
                                     Explore the gallery
                                     <ArrowDown className="h-4 w-4" aria-hidden="true" />
                                 </a>
-                                <Link href={SPACE_PROGRAM.href} className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/30 px-7 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300 motion-reduce:transition-none">
+                                <Link href={SPACE_PROGRAM.href} className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/30 px-7 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300 motion-reduce:transition-none max-sm:min-h-11">
                                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                                     Back to Program
                                 </Link>
@@ -134,14 +159,14 @@ export default function Gallery2026Page() {
                         </div>
 
                         {hero.length === 3 && (
-                            <div className="lg:col-span-7">
-                                {/* Column and row proportions follow the three photographs, so none is cropped noticeably */}
+                            <div className="hidden lg:col-span-7 lg:block">
+                                {/* Column and row proportions follow the three photographs, so none is cropped noticeably.
+                                    Lazy-loaded so phones, which never show this mosaic, never download it. */}
                                 <div className="grid grid-cols-[5fr_4fr] grid-rows-2 gap-2 sm:gap-3" style={{ aspectRatio: '1.35' }}>
                                     {hero.map((photo, i) => (
                                         <figure key={photo.id} className={`relative overflow-hidden rounded-xl bg-navy-raised ring-1 ring-white/10 ${i === 1 ? 'row-span-2' : ''}`}>
                                             <GalleryImage
                                                 photo={photo}
-                                                priority
                                                 sizes={i === 1 ? '(min-width: 1024px) 300px, 44vw' : '(min-width: 1024px) 380px, 56vw'}
                                                 className="absolute inset-0 h-full w-full object-cover"
                                             />
@@ -161,11 +186,12 @@ export default function Gallery2026Page() {
             {/* Overview, calculated from the published dataset */}
             {stats.length > 0 && (
                 <section aria-label="Gallery overview" className="border-b border-gray-200 bg-white">
-                    <dl className="container-custom grid grid-cols-2 divide-gray-200 py-8 md:grid-cols-4 md:divide-x">
+                    {/* Phones: a compact 2 × 2 grid of tiles */}
+                    <dl className="container-custom grid grid-cols-2 divide-gray-200 py-8 max-md:gap-2 max-md:py-4 md:grid-cols-4 md:divide-x">
                         {stats.map((s) => (
-                            <div key={s.label} className="px-2 py-3 md:px-8 md:first:pl-0">
-                                <dt className="text-sm font-medium text-gray-500">{s.label}</dt>
-                                <dd className="mt-1 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">{numberFormat.format(s.value)}</dd>
+                            <div key={s.label} className="flex flex-col px-2 py-3 max-md:rounded-xl max-md:bg-off-white max-md:px-3.5 max-md:py-2.5 md:px-8 md:first:pl-0">
+                                <dt className="text-sm font-medium text-gray-500 max-md:order-2 max-md:text-[13px] max-md:leading-snug max-md:text-gray-600">{s.label}</dt>
+                                <dd className="mt-1 text-3xl font-bold tracking-tight text-gray-900 max-md:mt-0 max-md:text-2xl sm:text-4xl">{numberFormat.format(s.value)}</dd>
                             </div>
                         ))}
                     </dl>
@@ -174,13 +200,13 @@ export default function Gallery2026Page() {
 
             {/* The finale, and how results are labelled */}
             <section aria-labelledby="about-finale" className="bg-off-white">
-                <div className="container-custom grid gap-6 py-10 lg:grid-cols-12 lg:gap-12">
+                <div className="container-custom grid gap-5 py-7 sm:gap-6 sm:py-10 lg:grid-cols-12 lg:gap-12">
                     <div className="lg:col-span-7">
                         <h2 id="about-finale" className="text-sm font-semibold uppercase tracking-[0.14em] text-primary">The 2026 finale</h2>
-                        <p className="mt-3 leading-relaxed text-gray-700">
+                        <ExpandableText className="mt-3 leading-relaxed text-gray-700" buttonClassName="mt-1 min-h-11 rounded text-sm font-semibold text-primary hover:underline">
                             The <KeepCanSatTogether text={COMPETITION} /> brought together the 3rd <span className="whitespace-nowrap">CAN-7USAT</span> India Student Competition and the 2nd National Model Rocketry India Student Competition, also known locally as the IN-SPACe Narayani Rocketry Cup 2026. Its finale was held at Kushinagar, Uttar Pradesh, from 31 October to 3 November 2026, organised by IN-SPACe in association with ISRO and the Shrinarayani Science Development Foundation.
-                        </p>
-                        <a href={SPACE_PROGRAM.officialUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded text-sm font-semibold text-primary hover:underline">
+                        </ExpandableText>
+                        <a href={SPACE_PROGRAM.officialUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded text-sm font-semibold text-primary hover:underline max-lg:mt-0 max-lg:min-h-11 max-lg:flex max-lg:w-fit">
                             Official IN-SPACe competition page
                             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                             <span className="sr-only"> (opens in a new tab)</span>
@@ -203,12 +229,12 @@ export default function Gallery2026Page() {
             </section>
 
             {/* Photo Gallery | Stories | Teams */}
-            <section id="explore" aria-labelledby="explore-heading" className="scroll-mt-20 py-12 lg:py-16">
+            <section id="explore" aria-labelledby="explore-heading" className="scroll-mt-14 py-8 sm:py-12 lg:scroll-mt-20 lg:py-16">
                 <div className="container-custom">
-                    <div className="mb-8 max-w-3xl">
+                    <div className="mb-5 max-w-3xl sm:mb-8">
                         <p className="eyebrow">Explore</p>
-                        <h2 id="explore-heading" className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">The competition, through its photographs</h2>
-                        <p className="mt-3 text-lg leading-relaxed text-gray-600">
+                        <h2 id="explore-heading" className="mt-2 text-[1.625rem]/8 font-bold tracking-tight sm:mt-3 sm:text-4xl">The competition, through its photographs</h2>
+                        <p className="mt-2 text-base leading-relaxed text-gray-600 sm:mt-3 sm:text-lg">
                             Shared by the students, teams, mentors, institutions and organisers who were there. Select any photograph to view it full screen.
                         </p>
                     </div>
@@ -218,18 +244,19 @@ export default function Gallery2026Page() {
 
             {/* Featured engineering stories */}
             {featured.length > 0 && (
-                <section aria-labelledby="featured-heading" className="bg-navy py-16 text-white lg:py-20">
+                <section aria-labelledby="featured-heading" className="bg-navy py-12 text-white sm:py-16 lg:py-20">
                     <div className="container-custom">
                         <div className="max-w-3xl">
                             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-300">Engineering in focus</p>
-                            <h2 id="featured-heading" className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">Student engineering, subsystem by subsystem</h2>
-                            <p className="mt-3 text-lg leading-relaxed text-slate-300">From flight software to recovery systems, in the students&apos; own accounts, from winning teams and the many others who flew.</p>
+                            <h2 id="featured-heading" className="mt-3 text-[1.625rem]/8 font-bold tracking-tight text-white sm:text-4xl">Student engineering, subsystem by subsystem</h2>
+                            <p className="mt-3 text-base leading-relaxed text-slate-300 sm:text-lg">From flight software to recovery systems, in the students&apos; own accounts, from winning teams and the many others who flew.</p>
                         </div>
-                        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        {/* Phones: one swipeable row of cards instead of seven stacked */}
+                        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 max-sm:-mx-4 max-sm:mt-7 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-3 max-sm:overflow-x-auto max-sm:scroll-px-4 max-sm:px-4 max-sm:pb-2 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden" aria-label="Featured engineering stories">
                             {featured.map((s) => {
                                 const cover = s.photoIds.map((id) => photoById.get(id)).find((p) => p?.kind === 'photo');
                                 return (
-                                    <li key={s.id}>
+                                    <li key={s.id} className="max-sm:w-[78%] max-sm:max-w-[20rem] max-sm:shrink-0 max-sm:snap-start">
                                         <a href={`#story-${s.id}`} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-navy-raised ring-1 ring-white/10 transition-colors hover:ring-primary-300 motion-reduce:transition-none">
                                             {cover && (
                                                 <span className="relative block aspect-[4/3] overflow-hidden bg-navy">
@@ -256,7 +283,7 @@ export default function Gallery2026Page() {
             )}
 
             {/* Attribution and disclaimer */}
-            <section aria-labelledby="attribution-heading" className="border-t border-gray-200 py-14 lg:py-16">
+            <section aria-labelledby="attribution-heading" className="border-t border-gray-200 py-10 sm:py-14 lg:py-16">
                 <div className="container-custom grid gap-10 lg:grid-cols-12">
                     <div className="lg:col-span-7">
                         <h2 id="attribution-heading" className="text-xl font-bold tracking-tight">About this gallery</h2>
@@ -280,7 +307,7 @@ export default function Gallery2026Page() {
                                     <Mail className="h-4 w-4" aria-hidden="true" />
                                     Email {CONTACT.email}
                                 </a>
-                                <Link href="/contact" className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
+                                <Link href="/contact" className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-primary hover:underline max-lg:min-h-11">
                                     Other ways to contact EV Society
                                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                                 </Link>

@@ -59,6 +59,13 @@ const isItemActive = (pathname: string, item: NavItem) =>
 
 const menuId = (name: string) => `nav-menu-${name.toLowerCase().replace(/[^a-z]+/g, '-')}`;
 
+// Pages with a compact phone and tablet header (56 px instead of 72 px, 44 px controls). Their own
+// sticky bars sit at top-14 below 1024 px. From 1024 px up the header is the same everywhere.
+const COMPACT_HEADER_PATHS = new Set([
+    '/programs/inspace-model-rocketry-cansat',
+    '/programs/inspace-model-rocketry-cansat/2026/gallery',
+]);
+
 export default function Navbar({ onSearchClick }: { onSearchClick: () => void }) {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
@@ -67,6 +74,8 @@ export default function Navbar({ onSearchClick }: { onSearchClick: () => void })
     const desktopNavRef = useRef<HTMLDivElement>(null);
     const menuButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
     const pathname = usePathname();
+    const compact = COMPACT_HEADER_PATHS.has(pathname);
+    const iconButtonSize = compact ? 'h-11 w-11 lg:h-10 lg:w-10' : 'h-10 w-10';
 
     // Check if user is admin
     useEffect(() => {
@@ -194,9 +203,9 @@ export default function Navbar({ onSearchClick }: { onSearchClick: () => void })
                 className={`sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur-sm transition-shadow duration-200 motion-reduce:transition-none ${scrolled ? 'border-gray-200 shadow-sm' : 'border-gray-100'}`}
             >
                 <div className="container-custom">
-                    <div className="flex h-[72px] items-center justify-between gap-4">
-                        <Link href="/" className="flex shrink-0 items-center gap-3 rounded-lg" aria-label="EV Society™ home">
-                            <div className="relative h-11 w-11 overflow-hidden rounded-lg border border-gray-100 shadow-sm">
+                    <div className={`flex items-center justify-between gap-4 ${compact ? 'h-14 lg:h-[72px]' : 'h-[72px]'}`}>
+                        <Link href="/" className={`flex shrink-0 items-center gap-3 rounded-lg ${compact ? 'max-lg:min-h-11' : ''}`} aria-label="EV Society™ home">
+                            <div className={`relative overflow-hidden rounded-lg border border-gray-100 shadow-sm ${compact ? 'h-9 w-9 lg:h-11 lg:w-11' : 'h-11 w-11'}`}>
                                 <Image
                                     src="/logo.jpg"
                                     alt=""
@@ -205,7 +214,7 @@ export default function Navbar({ onSearchClick }: { onSearchClick: () => void })
                                     className="object-cover"
                                 />
                             </div>
-                            <span className="text-xl font-black leading-tight tracking-tight text-gray-900">EV Society™</span>
+                            <span className={`font-black leading-tight tracking-tight text-gray-900 ${compact ? 'text-lg lg:text-xl' : 'text-xl'}`}>EV Society™</span>
                         </Link>
 
                         <div ref={desktopNavRef} className="hidden xl:flex items-center gap-0.5">
@@ -302,7 +311,7 @@ export default function Navbar({ onSearchClick }: { onSearchClick: () => void })
                                     trackEvent('search_open', { location: 'header' });
                                     onSearchClick();
                                 }}
-                                className="grid h-10 w-10 place-items-center rounded-full text-gray-600 transition-colors hover:bg-gray-50 hover:text-primary motion-reduce:transition-none"
+                                className={`grid place-items-center rounded-full text-gray-600 transition-colors hover:bg-gray-50 hover:text-primary motion-reduce:transition-none ${iconButtonSize}`}
                                 aria-label="Search"
                             >
                                 <Search className="h-5 w-5" aria-hidden="true" />
@@ -323,7 +332,7 @@ export default function Navbar({ onSearchClick }: { onSearchClick: () => void })
                                 aria-label={isOpen ? 'Close menu' : 'Open menu'}
                                 aria-expanded={isOpen}
                                 aria-controls="mobile-menu"
-                                className="xl:hidden grid h-10 w-10 place-items-center rounded-full text-gray-700 transition-colors hover:bg-gray-50 hover:text-primary motion-reduce:transition-none"
+                                className={`xl:hidden grid place-items-center rounded-full text-gray-700 transition-colors hover:bg-gray-50 hover:text-primary motion-reduce:transition-none ${iconButtonSize}`}
                             >
                                 {isOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
                             </button>
@@ -333,7 +342,7 @@ export default function Navbar({ onSearchClick }: { onSearchClick: () => void })
 
                 {/* Mobile menu */}
                 {isOpen && (
-                    <div id="mobile-menu" className="xl:hidden max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-gray-100 bg-white animate-fade-in motion-reduce:animate-none">
+                    <div id="mobile-menu" className={`xl:hidden overflow-y-auto ${compact ? 'max-h-[calc(100dvh-56px)] lg:max-h-[calc(100dvh-72px)]' : 'max-h-[calc(100dvh-72px)]'} border-t border-gray-100 bg-white animate-fade-in motion-reduce:animate-none`}>
                         <div className="container-custom py-4">
                             <ul className="space-y-1">
                                 {[{ name: 'Home', href: '/' } as NavItem, ...navItems].map((item) => {

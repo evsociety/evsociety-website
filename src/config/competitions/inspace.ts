@@ -94,6 +94,13 @@ export const INSPACE_COMPETITION: CompetitionDefinition = {
             href: `${SPACE_PROGRAM.href}/2026/gallery`,
             title: 'Moments of Innovation',
             text: 'Photographs and stories from the 2026 finale in Kushinagar, shared by students, teams, institutions and organisers.',
+            // Supplied with permission by the EV Society project owner (also the gallery's social preview)
+            image: {
+                src: '/programs/space-innovation/can-7usat-award-presentation.jpg',
+                width: 1600,
+                height: 1065,
+                alt: 'Students celebrating on stage at the 2026 IN-SPACe competition prize ceremony, one holding the trophy overhead.',
+            },
         },
     ],
     awards: {

@@ -43,6 +43,8 @@ export interface CompetitionGallery {
     href: string;
     title: string;
     text: string;
+    /** A photograph EV Society has permission to publish, shown on the year's card on phones and tablets */
+    image?: { src: string; width: number; height: number; alt: string };
 }
 
 export interface CompetitionDefinition {
