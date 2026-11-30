@@ -176,6 +176,8 @@ async function run() {
                 check(row.every((t) => Math.abs(t.w / t.h - t.nat) < 0.03), 'a tile does not keep its photograph’s proportions');
                 if (row.length === 2) check(Math.abs(sum - rows.width) < 1.5, 'a pair does not fill the row');
             }
+            // Over a real network some lazy tiles have not chosen a file yet; wait until they have
+            await page.waitForFunction(() => [...document.querySelectorAll('[data-photo-id] img')].slice(0, 12).every((i) => i.currentSrc), null, { timeout: 15000 });
             const srcs = await page.locator('[data-photo-id] img').evaluateAll((imgs) => imgs.slice(0, 12).map((i) => i.currentSrc));
             check(srcs.every((s) => s.includes('/thumb/')), 'grid loaded full-size photographs instead of thumbnails');
         });
