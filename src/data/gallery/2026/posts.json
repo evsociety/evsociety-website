@@ -2429,5 +2429,42 @@
     "verificationStatus": "verified",
     "publicationStatus": "published",
     "duplicateOf": null
+  },
+  {
+    "id": "unnati-gupta-18752",
+    "sourceIndex": 69,
+    "originalShortUrl": "https://lnkd.in/p/dZh3hqJG",
+    "canonicalUrl": "https://www.linkedin.com/posts/unnati-gupta-28347b3a2_inspace-isro-rocketry-ugcPost-7532697648399818752-GvIc/",
+    "linkedinPostId": "7532697648399818752",
+    "authorName": "Unnati Gupta",
+    "authorProfileUrl": "https://in.linkedin.com/in/unnati-gupta-28347b3a2",
+    "authorType": "student",
+    "repostedBy": null,
+    "title": "Rocketry beyond the classroom",
+    "editorialSummary": "Unnati Gupta took part in the Model Rocketry grand finale with CU Jammu Astro, representing Central University of Jammu. The post describes rocketry as the meeting point of structures, aerodynamics, telemetry, payload and recovery, learned through teamwork and many iterations, and thanks the team’s two mentors and its faculty coordinator.",
+    "publishedAt": "2026-11-29T06:51:10.685Z",
+    "teamId": "cu-jammu-astro",
+    "institutionId": "cuj",
+    "category": "model-rocketry",
+    "eventName": "IN-SPACe Model Rocketry/CAN-7USAT India Student Competition 2026",
+    "eventAlias": null,
+    "categories": [
+      "model-rocketry",
+      "teams"
+    ],
+    "achievements": [],
+    "engineeringTopics": [
+      "structures",
+      "telemetry",
+      "payload",
+      "recovery"
+    ],
+    "mediaType": "photos",
+    "featuredTopic": null,
+    "teamNote": null,
+    "accessStatus": "accessible",
+    "verificationStatus": "source-reported",
+    "publicationStatus": "published",
+    "duplicateOf": null
   }
 ]

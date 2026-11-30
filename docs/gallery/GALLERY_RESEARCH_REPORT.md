@@ -1,22 +1,22 @@
 # Gallery research report: IN-SPACe Model Rocketry/CAN-7USAT India Student Competition 2026
 
-Prepared 29 November 2026 for the EV Society 2026 gallery (`/programs/inspace-model-rocketry-cansat/2026/gallery`). Updated 30 November 2026 with sources 66–68.
+Prepared 29 November 2026 for the EV Society 2026 gallery (`/programs/inspace-model-rocketry-cansat/2026/gallery`). Updated 30 November 2026 with sources 66–69.
 
 ## Totals
 
 | Measure | Count | Notes |
 |---|---|---|
-| Submitted URLs | **68** | 67 `lnkd.in/p/…` short links and one full `linkedin.com/in/…` profile link (68), none repeated |
-| Successfully resolved URLs | **67** | Each short link returned a 301 to a LinkedIn post. Source 68 is a full link and needed no resolving |
-| Unique LinkedIn posts | **67** | 67 distinct post identifiers. 3 of them repeat a story already in the set (see “Duplicates”) |
-| Accessible posts | **66** | Public page read without signing in |
+| Submitted URLs | **69** | 68 `lnkd.in/p/…` short links and one full `linkedin.com/in/…` profile link (68), none repeated |
+| Successfully resolved URLs | **68** | Each short link returned a 301 to a LinkedIn post. Source 68 is a full link and needed no resolving |
+| Unique LinkedIn posts | **68** | 68 distinct post identifiers. 3 of them repeat a story already in the set (see “Duplicates”) |
+| Accessible posts | **67** | Public page read without signing in |
 | Inaccessible posts | **1** | Source 41: LinkedIn shows it to signed-in members only, and the official embed returns 404. Source 68 is a member profile, not a post; LinkedIn refused it (HTTP 999) |
 | Reposts | **2** | Sources 37 and 45; credited to the original publisher |
 | Video / text-only posts | **1 / 1** | Source 11 is a video; source 62 has text only |
-| Photographs identified | **437** | Media items in the 66 accessible posts, all downloaded in original order |
+| Photographs identified | **443** | Media items in the 67 accessible posts, all downloaded in original order |
 | Photographs approved for publication | **3** | Supplied by the EV Society project owner and already on the program page |
 | Duplicate photographs | **53** | Extra copies merged: 48 by matching hashes, 5 more after visual review |
-| Stories ready for publication | **62** | 60 published on 29 November 2026; sources 66 and 67 added on 30 November 2026 |
+| Stories ready for publication | **63** | 60 published on 29 November 2026; sources 66, 67 and 69 added on 30 November 2026 |
 | Stories requiring editorial review | **3** | Source 33 (different event), source 41 (inaccessible) and source 68 (a profile link, not a post) |
 | Duplicate stories (consolidated) | **3** | Source 52 repeats 47; sources 61 and 62 repeat 59 |
 
@@ -55,10 +55,11 @@ Sources: [India Strategic, 6 Nov 2026](https://www.indiastrategic.in/student-sat
 
 ## Team and institution assignments
 
-A team is assigned only where a post states it. The gallery has 30 teams from 28 institutions.
+A team is assigned only where a post states it. The gallery has 31 teams from 28 institutions.
 
 - **Unnamed teams.** Three posts give an institution but no team name. Those teams are shown by institution: Dr. M.G.R. Institute (CAN-7USAT), Central University of Jammu (CAN-7USAT) and Dayananda Sagar University (Model Rocketry).
 - **Cross-post assignments.** Four authors are tied to a team because a teammate's or institution's post lists them by name. Pragati (3) and Diya Khimani (42) are listed in Charan Raj R's VayuSat post (43). Favian Fernandes (50) is listed in Mallikarjuna G H's post (34). Arnav Arora (46) is listed in the BITS Hyderabad SEDS BPHC post (45). Bhuvan Sulegaon (51) is tied to Team Aarohan, the Bangalore Institute of Technology team that Rekha P names (44).
+- **Two teams from one institution.** Central University of Jammu appears twice: its CAN-7USAT team (Best Team Award; the posts give no team name) and CU Jammu Astro, which source 69 places in Model Rocketry. The posts do not say whether they are the same group of students, so they are kept apart.
 - **Left unassigned.** Source 1 (Mahadeva M.) names no team or institution, so none is assigned; the profile headline is not used. Source 65 places SPIT's student in Team Altair, but the team's own institution is not stated.
 
 ## Duplicates
@@ -148,6 +149,7 @@ Columns: photo counts are “listed in the post / unique photos published from i
 | 66 | https://lnkd.in/p/dDXJzrSg | [7532803298618167296](https://www.linkedin.com/posts/team-studsat-nmit-58a54844b_studsat-nmit-inspace-ugcPost-7532803298618167296-dlVV/) | TEAM STUDSAT NMIT (team) | No | IN-SPACe Model Rocketry/CAN-7USAT India Student Competition 2026 | Team STUDSAT | Nitte Meenakshi Institute of Technology (NMIT) | 2026-11-29 | 6 / 6 | accessible | source-reported | published |
 | 67 | https://lnkd.in/p/dJXuvFNf | [7532733489327108096](https://www.linkedin.com/posts/aditya-singh-393a59323_proud-to-announce-that-team-rocketry-dtu-ugcPost-7532733489327108096-1soj/) | Aditya Singh (student) | No | IN-SPACe Model Rocketry/CAN-7USAT India Student Competition 2026 | Team Rocketry DTU | Delhi Technological University (DTU) | 2026-11-29 | 5 / 5 | accessible | verified | published |
 | 68 | https://www.linkedin.com/in/mavp309/ | — (a member profile, not a post) | — | — | Unknown (not a post) | — | — | — | 0 / 0 | unavailable (HTTP 999) | — | restricted (editorial review) |
+| 69 | https://lnkd.in/p/dZh3hqJG | [7532697648399818752](https://www.linkedin.com/posts/unnati-gupta-28347b3a2_inspace-isro-rocketry-ugcPost-7532697648399818752-GvIc/) | Unnati Gupta (student) | No | IN-SPACe Model Rocketry/CAN-7USAT India Student Competition 2026 | CU Jammu Astro | Central University of Jammu | 2026-11-29 | 6 / 5 | accessible | source-reported | published |
 
 
 **1. Avionics and a link that held for hours** — Mahadeva .M  
@@ -381,4 +383,7 @@ Achievements: Second runner-up, Model Rocketry (verified)
 
 **68. Held**  
 A LinkedIn member profile, not a post, and LinkedIn refuses automated access to profile pages (HTTP 999). Needs the link to the specific post, or content the member supplies.
+
+**69. Rocketry beyond the classroom** — Unnati Gupta  
+Unnati Gupta took part in the Model Rocketry grand finale with CU Jammu Astro, representing Central University of Jammu. The post describes rocketry as the meeting point of structures, aerodynamics, telemetry, payload and recovery, learned through teamwork and many iterations, and thanks the team’s two mentors and its faculty coordinator.
 

@@ -126,9 +126,9 @@ describe('2026 gallery dataset', () => {
         expect(validateDataset({ posts, photos, teams, institutions, sourcesList: sources })).toEqual([]);
     });
 
-    it('accounts for every one of the 68 submitted links exactly once', () => {
-        expect(sources).toHaveLength(68);
-        expect(new Set(sources.map((s) => s.originalShortUrl)).size).toBe(68);
+    it('accounts for every one of the 69 submitted links exactly once', () => {
+        expect(sources).toHaveLength(69);
+        expect(new Set(sources.map((s) => s.originalShortUrl)).size).toBe(69);
         for (const s of sources) expect(['published', 'duplicate', 'held', 'restricted']).toContain(s.status);
     });
 

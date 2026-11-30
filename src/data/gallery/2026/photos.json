@@ -14582,6 +14582,240 @@
     "dhash": "c3656454212e0808"
   },
   {
+    "id": "cu-jammu-astro-model-rocketry-2026-01",
+    "sourceKey": "p69-01",
+    "duplicateSourceKeys": [],
+    "postIds": [
+      "unnati-gupta-18752"
+    ],
+    "kind": "certificate",
+    "inMainGallery": false,
+    "existingAsset": null,
+    "localImagePath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/full/cu-jammu-astro-model-rocketry-2026-01.webp",
+    "thumbnailPath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/thumb/cu-jammu-astro-model-rocketry-2026-01.webp",
+    "width": 800,
+    "height": 565,
+    "thumbWidth": 480,
+    "thumbHeight": 339,
+    "placeholder": "#d8d8d8",
+    "title": "CU Jammu Astro’s certificate of participation",
+    "altText": "IN-SPACe certificate of participation awarded to team CU Jammu Astro of Central University of Jammu for the Model Rocketry grand finale.",
+    "caption": null,
+    "credit": "Unnati Gupta",
+    "rightsHolder": "Unnati Gupta",
+    "sourceUrls": [
+      "https://www.linkedin.com/posts/unnati-gupta-28347b3a2_inspace-isro-rocketry-ugcPost-7532697648399818752-GvIc/"
+    ],
+    "category": "awards",
+    "alsoSharedBy": [],
+    "teamId": "cu-jammu-astro",
+    "institutionId": "cuj",
+    "rightsStatus": "pending",
+    "rightsNote": "Credited to the publisher; EV Society permission not yet confirmed.",
+    "featured": false,
+    "hidden": false,
+    "hiddenReason": null,
+    "sha256": [
+      "2acabb93321d562130840600d19b737b7425aa7e7d392852be932dbeb6bc83c2"
+    ],
+    "dhash": "32b2f171a8885d1f"
+  },
+  {
+    "id": "cu-jammu-astro-model-rocketry-2026-02",
+    "sourceKey": "p69-02",
+    "duplicateSourceKeys": [],
+    "postIds": [
+      "unnati-gupta-18752"
+    ],
+    "kind": "certificate",
+    "inMainGallery": false,
+    "existingAsset": null,
+    "localImagePath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/full/cu-jammu-astro-model-rocketry-2026-02.webp",
+    "thumbnailPath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/thumb/cu-jammu-astro-model-rocketry-2026-02.webp",
+    "width": 800,
+    "height": 558,
+    "thumbWidth": 480,
+    "thumbHeight": 335,
+    "placeholder": "#d8d8d8",
+    "title": "CU Jammu Astro’s grade certificate",
+    "altText": "The certificate’s second page, listing CU Jammu Astro’s members, mentors and faculty coordinator, the competition objectives and the grade.",
+    "caption": null,
+    "credit": "Unnati Gupta",
+    "rightsHolder": "Unnati Gupta",
+    "sourceUrls": [
+      "https://www.linkedin.com/posts/unnati-gupta-28347b3a2_inspace-isro-rocketry-ugcPost-7532697648399818752-GvIc/"
+    ],
+    "category": "awards",
+    "alsoSharedBy": [],
+    "teamId": "cu-jammu-astro",
+    "institutionId": "cuj",
+    "rightsStatus": "pending",
+    "rightsNote": "Credited to the publisher; EV Society permission not yet confirmed.",
+    "featured": false,
+    "hidden": false,
+    "hiddenReason": null,
+    "sha256": [
+      "7dbf561192528d72aae86e01f5621b65f956ed6e20791a0b2b586e923f77c451"
+    ],
+    "dhash": "323299f2b0cb4647"
+  },
+  {
+    "id": "cu-jammu-astro-model-rocketry-2026-03",
+    "sourceKey": "p69-03",
+    "duplicateSourceKeys": [],
+    "postIds": [
+      "unnati-gupta-18752"
+    ],
+    "kind": "photo",
+    "inMainGallery": false,
+    "existingAsset": null,
+    "localImagePath": null,
+    "thumbnailPath": null,
+    "width": 1152,
+    "height": 1536,
+    "thumbWidth": 480,
+    "thumbHeight": 640,
+    "placeholder": "#582828",
+    "title": "Participant ID card",
+    "altText": "A participant ID card for the Narayani Rocketry Cup 2026.",
+    "caption": null,
+    "credit": "Unnati Gupta",
+    "rightsHolder": "Unnati Gupta",
+    "sourceUrls": [
+      "https://www.linkedin.com/posts/unnati-gupta-28347b3a2_inspace-isro-rocketry-ugcPost-7532697648399818752-GvIc/"
+    ],
+    "category": "teams",
+    "alsoSharedBy": [],
+    "teamId": "cu-jammu-astro",
+    "institutionId": "cuj",
+    "rightsStatus": "pending",
+    "rightsNote": "Credited to the publisher; EV Society permission not yet confirmed.",
+    "featured": false,
+    "hidden": true,
+    "hiddenReason": "Participant ID card showing personal contact and medical details",
+    "sha256": [
+      "ace11424e2cf416cb54a4389a06d3d8abdc87bfab95ecec9aaf8277d8fbbf1c3"
+    ],
+    "dhash": "a84d16b6cc4c6cb0"
+  },
+  {
+    "id": "cu-jammu-astro-model-rocketry-2026-04",
+    "sourceKey": "p69-04",
+    "duplicateSourceKeys": [],
+    "postIds": [
+      "unnati-gupta-18752"
+    ],
+    "kind": "photo",
+    "inMainGallery": true,
+    "existingAsset": null,
+    "localImagePath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/full/cu-jammu-astro-model-rocketry-2026-04.webp",
+    "thumbnailPath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/thumb/cu-jammu-astro-model-rocketry-2026-04.webp",
+    "width": 1152,
+    "height": 1536,
+    "thumbWidth": 480,
+    "thumbHeight": 640,
+    "placeholder": "#f8c868",
+    "title": "Two CU Jammu Astro members with their rocket",
+    "altText": "Two CU Jammu Astro members hold their orange rocket, marked “Central University of Jammu”, in the competition tent.",
+    "caption": null,
+    "credit": "Unnati Gupta",
+    "rightsHolder": "Unnati Gupta",
+    "sourceUrls": [
+      "https://www.linkedin.com/posts/unnati-gupta-28347b3a2_inspace-isro-rocketry-ugcPost-7532697648399818752-GvIc/"
+    ],
+    "category": "teams",
+    "alsoSharedBy": [],
+    "teamId": "cu-jammu-astro",
+    "institutionId": "cuj",
+    "rightsStatus": "pending",
+    "rightsNote": "Credited to the publisher; EV Society permission not yet confirmed.",
+    "featured": false,
+    "hidden": false,
+    "hiddenReason": null,
+    "sha256": [
+      "4bb02b138097b9203b26ad8893bac7e3efe47dece2c17e80f706c3e000496169"
+    ],
+    "dhash": "1ec5304849387971"
+  },
+  {
+    "id": "cu-jammu-astro-model-rocketry-2026-05",
+    "sourceKey": "p69-05",
+    "duplicateSourceKeys": [],
+    "postIds": [
+      "unnati-gupta-18752"
+    ],
+    "kind": "photo",
+    "inMainGallery": false,
+    "existingAsset": null,
+    "localImagePath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/full/cu-jammu-astro-model-rocketry-2026-05.webp",
+    "thumbnailPath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/thumb/cu-jammu-astro-model-rocketry-2026-05.webp",
+    "width": 1152,
+    "height": 1536,
+    "thumbWidth": 480,
+    "thumbHeight": 640,
+    "placeholder": "#080808",
+    "title": "Entrance to the Narayani Rocketry Cup 2026 venue",
+    "altText": "Participants walk in under the IN-SPACe Narayani Rocketry Cup 2026 entrance banner.",
+    "caption": null,
+    "credit": "Unnati Gupta",
+    "rightsHolder": "Unnati Gupta",
+    "sourceUrls": [
+      "https://www.linkedin.com/posts/unnati-gupta-28347b3a2_inspace-isro-rocketry-ugcPost-7532697648399818752-GvIc/"
+    ],
+    "category": "teams",
+    "alsoSharedBy": [],
+    "teamId": "cu-jammu-astro",
+    "institutionId": "cuj",
+    "rightsStatus": "pending",
+    "rightsNote": "Credited to the publisher; EV Society permission not yet confirmed.",
+    "featured": false,
+    "hidden": false,
+    "hiddenReason": null,
+    "sha256": [
+      "a51fc072556c9a40fc604164b4049c14182d2da298d7cc4c52bd5e8e6b236a83"
+    ],
+    "dhash": "6baff6f2e809381e"
+  },
+  {
+    "id": "cu-jammu-astro-model-rocketry-2026-06",
+    "sourceKey": "p69-06",
+    "duplicateSourceKeys": [],
+    "postIds": [
+      "unnati-gupta-18752"
+    ],
+    "kind": "photo",
+    "inMainGallery": true,
+    "existingAsset": null,
+    "localImagePath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/full/cu-jammu-astro-model-rocketry-2026-06.webp",
+    "thumbnailPath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/thumb/cu-jammu-astro-model-rocketry-2026-06.webp",
+    "width": 800,
+    "height": 450,
+    "thumbWidth": 480,
+    "thumbHeight": 270,
+    "placeholder": "#282838",
+    "title": "CU Jammu Astro team selfie",
+    "altText": "CU Jammu Astro takes a group selfie with its orange rocket outside the competition tents.",
+    "caption": null,
+    "credit": "Unnati Gupta",
+    "rightsHolder": "Unnati Gupta",
+    "sourceUrls": [
+      "https://www.linkedin.com/posts/unnati-gupta-28347b3a2_inspace-isro-rocketry-ugcPost-7532697648399818752-GvIc/"
+    ],
+    "category": "teams",
+    "alsoSharedBy": [],
+    "teamId": "cu-jammu-astro",
+    "institutionId": "cuj",
+    "rightsStatus": "pending",
+    "rightsNote": "Credited to the publisher; EV Society permission not yet confirmed.",
+    "featured": false,
+    "hidden": false,
+    "hiddenReason": null,
+    "sha256": [
+      "f05b381e8f322057be0abc0a6588cb69e93706a2bf9b2c3ed4f9bd648119373d"
+    ],
+    "dhash": "53843e2353b34b01"
+  },
+  {
     "id": "team-rocketry-dtu-model-rocketry-2026-01",
     "sourceKey": "p67-01",
     "duplicateSourceKeys": [],

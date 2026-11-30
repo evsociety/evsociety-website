@@ -28,5 +28,6 @@
   { "id": "mgr-can-7usat", "slug": "dr-mgr-institute", "name": null, "institutionId": "mgr", "categories": ["cansat"], "profilePath": "/programs/inspace-model-rocketry-cansat/teams/dr-mgr-educational-and-research-institute-can-7usat-2026", "achievements": [{ "label": "First position, CAN-7USAT", "verification": "verified" }] },
   { "id": "cuj-can-7usat", "slug": "central-university-of-jammu", "name": null, "institutionId": "cuj", "categories": ["cansat"], "profilePath": null, "achievements": [{ "label": "Best Team Award, CAN-7USAT", "verification": "verified" }] },
   { "id": "team-studsat", "slug": "team-studsat", "name": "Team STUDSAT", "institutionId": "nmit", "categories": ["model-rocketry"], "profilePath": null, "achievements": [] },
-  { "id": "team-rocketry-dtu", "slug": "team-rocketry-dtu", "name": "Team Rocketry DTU", "institutionId": "dtu", "categories": ["model-rocketry"], "profilePath": null, "achievements": [{ "label": "Second runner-up, Model Rocketry", "verification": "verified" }] }
+  { "id": "team-rocketry-dtu", "slug": "team-rocketry-dtu", "name": "Team Rocketry DTU", "institutionId": "dtu", "categories": ["model-rocketry"], "profilePath": null, "achievements": [{ "label": "Second runner-up, Model Rocketry", "verification": "verified" }] },
+  { "id": "cu-jammu-astro", "slug": "cu-jammu-astro", "name": "CU Jammu Astro", "institutionId": "cuj", "categories": ["model-rocketry"], "profilePath": null, "achievements": [] }
 ]

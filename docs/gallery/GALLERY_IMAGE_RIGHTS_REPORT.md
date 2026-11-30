@@ -1,27 +1,27 @@
 # Gallery image rights report
 
-2026 gallery, `/programs/inspace-model-rocketry-cansat/2026/gallery`. Prepared 29 November 2026; updated 30 November 2026 with sources 66–68.
+2026 gallery, `/programs/inspace-model-rocketry-cansat/2026/gallery`. Prepared 29 November 2026; updated 30 November 2026 with sources 66–69.
 
 ## Summary
 
 | Measure | Count |
 |---|---|
-| Photographs listed in the 66 accessible posts | 437 |
-| Downloaded (one at a time, in each post's original order) | 437 |
+| Photographs listed in the 67 accessible posts | 443 |
+| Downloaded (one at a time, in each post's original order) | 443 |
 | Left out because their post is held (source 33, a different event) | 5 |
 | Duplicate copies merged | 53 (48 by matching hashes, 5 more after visual review) |
-| Unique items from in-scope posts | 379 |
+| Unique items from in-scope posts | 385 |
 | Plus existing EV Society site photographs reused | 1 (two more matched downloads and replaced them) |
-| **Published items** | **365**: 308 photographs, 26 certificates, 13 collages, 8 screenshots, 5 technical illustrations, 5 graphics |
-| In the main photo grid | 270 (the other photographs, certificates and screenshots appear inside their story and in the viewer) |
-| Not published (no public file is created for them) | 15 |
+| **Published items** | **370**: 311 photographs, 28 certificates, 13 collages, 8 screenshots, 5 technical illustrations, 5 graphics |
+| In the main photo grid | 272 (the other photographs, certificates and screenshots appear inside their story and in the viewer) |
+| Not published (no public file is created for them) | 16 |
 | **Approved** (EV Society has the photo from the project owner and already publishes it) | **3** |
-| **Pending permission** (credited and linked; EV Society permission not yet confirmed) | **362** |
+| **Pending permission** (credited and linked; EV Society permission not yet confirmed) | **367** |
 | Denied / removed | 0 |
 
 ### Decision on publication
 
-The brief says a photograph needs EV Society's permission or a licence before it is stored or republished, and that attribution alone is not permission. On 29 November 2026 the project owner asked for the photographs to be downloaded and stored in the repository's `public/` folder rather than linked. The owner then asked for the work to be committed and pushed to `main`. The photographs whose rights are still unconfirmed (353 then, 362 after the 30 November additions) are therefore published with:
+The brief says a photograph needs EV Society's permission or a licence before it is stored or republished, and that attribution alone is not permission. On 29 November 2026 the project owner asked for the photographs to be downloaded and stored in the repository's `public/` folder rather than linked. The owner then asked for the work to be committed and pushed to `main`. The photographs whose rights are still unconfirmed (353 then, 367 after the 30 November additions) are therefore published with:
 
 - a credit to the original publisher on every photo card and in the viewer;
 - a link to the original LinkedIn post;
@@ -30,7 +30,7 @@ The brief says a photograph needs EV Society's permission or a licence before it
 - a visible contact for corrections and removals at the bottom of the gallery;
 - a one-command takedown (`npm run gallery -- remove <id>`, see the maintenance guide).
 
-**Outstanding approvals: all 362 pending photographs.** The cleanest route is one permission request per publisher, which covers 60 publishers. The per-publisher table below lists them. Once a publisher agrees, set `rightsStatus` to `"approved"` or `"licensed"` for their photos, with a `rightsNote` recording how and when permission was given.
+**Outstanding approvals: all 367 pending photographs.** The cleanest route is one permission request per publisher, which covers 61 publishers. The per-publisher table below lists them. Once a publisher agrees, set `rightsStatus` to `"approved"` or `"licensed"` for their photos, with a `rightsNote` recording how and when permission was given.
 
 ### Approved photographs
 
@@ -46,14 +46,14 @@ Only these three are used in the hero and the social-sharing preview.
 
 - **Resolution.** For logged-out readers, LinkedIn's public pages offer each photo at up to 800 px on the short side. Downloads ranged from 328 to 2,488 px on the long side. This is the highest resolution available without signing in. Higher-resolution originals should be requested from publishers along with permission.
 - **Output.** Each photo gets a WebP full-size copy (at most 1,600 px on the long side, quality 82) and a 480 px-wide WebP thumbnail (quality 74). Both are in `public/images/programs/inspace-model-rocketry-cansat/2026/gallery/{full,thumb}/`, about 30 MB and 10 MB, with filenames such as `team-kalpana-can-7usat-2026-06.webp`. Aspect ratios are preserved, and nothing is cropped in the stored files.
-- **Metadata.** None of the 437 LinkedIn files carried EXIF or GPS data. The processed files are written without EXIF, XMP or ICC metadata (checked).
+- **Metadata.** None of the 443 LinkedIn files carried EXIF or GPS data. The processed files are written without EXIF, XMP or ICC metadata (checked).
 - **Burned-in location data.** Two unique photos (three files) had a “GPS Map Camera” overlay showing coordinates and a timestamp. They are not published.
 - **Originals.** The downloads stay in `.data/gallery-research/2026/originals/`, which is gitignored and never served.
 - **No hotlinking.** The site loads nothing from LinkedIn's CDN.
 
 ## Exclusions
 
-Newspaper clippings and news screenshots belong to the newspaper or broadcaster, not the post's author. Advertising and interface graphics are not competition photographs. Location overlays expose coordinates. None of these is published, and none has a public file:
+Newspaper clippings and news screenshots belong to the newspaper or broadcaster, not the post's author. Advertising and interface graphics are not competition photographs. Location overlays expose coordinates, and personal ID cards expose contact and medical details. None of these is published, and none has a public file:
 
 | Item | From source | Reason not published |
 |---|---|---|
@@ -72,6 +72,7 @@ Newspaper clippings and news screenshots belong to the newspaper or broadcaster,
 | p45-02 | 45 | Television news screenshot |
 | p59-02 (+ p61-05) | 59 | Social media screenshot with newspaper clippings |
 | p60-03 | 60 | Social media screenshot with newspaper clippings |
+| p69-03 | 69 | Participant ID card showing personal contact and medical details |
 
 
 Certificates, collages, screenshots, technical illustrations and team graphics are published inside their story and in the viewer, labelled by kind. They are not shown in the main photo grid, which holds only photographs.
@@ -79,7 +80,7 @@ Certificates, collages, screenshots, technical illustrations and team graphics a
 ## Deduplication
 
 1. **Exact and perceptual hashes.** A SHA-256 hash and a 64-bit difference hash (dHash) were computed for every download. 45 groups at Hamming distance ≤ 4 were merged automatically (48 extra copies). Each group was then checked by eye on a side-by-side sheet, and all 45 were confirmed as the same photograph.
-2. **Visual review.** The 20 pairs at distance 5–10 were checked by eye. 5 are the same photograph and were merged; they are recorded in `src/data/gallery/2026/duplicates.json`. The other 15 are different teams' certificates, which look alike to the hash, and stay separate.
+2. **Visual review.** The 22 pairs at distance 5–10 were checked by eye. 5 are the same photograph and were merged; they are recorded in `src/data/gallery/2026/duplicates.json`. The other 17 are different teams' certificates, which look alike to the hash, and stay separate.
 3. **Credit.** A merged photograph is credited to its earliest publisher. Every other publisher is listed as “also shared by”. The team comes from whichever post names one.
 4. **Enforcement.** The validator and the test suite fail if the same file would appear twice.
 
@@ -177,6 +178,7 @@ Every published item, with its rights status, source URLs, team and institution,
 | Arnav Arora | [post 1](https://www.linkedin.com/feed/update/urn:li:activity:7528698727860117504/), [post 2](https://www.linkedin.com/posts/arnav-arora-bb1609381_rocketry-aerospaceengineering-inspace-ugcPost-7528492298326810624-TMkr/), [post 3](https://www.linkedin.com/posts/yash-raj-898747366_rocketry-aerospaceengineering-inspace-ugcPost-7528824033778221056-aXJF/) | 5 | pending | BITS Pilani, Hyderabad Campus, Yash Raj |
 | Thrisha V | [post 1](https://www.linkedin.com/posts/thrisha-v-335b81386_can7usat-inspace-isro-ugcPost-7532121132917878784-E3Jj/) | 5 | pending | — |
 | TEAM STUDSAT NMIT | [post 1](https://www.linkedin.com/posts/team-studsat-nmit-58a54844b_studsat-nmit-inspace-ugcPost-7532803298618167296-dlVV/) | 5 | pending | — |
+| Unnati Gupta | [post 1](https://www.linkedin.com/posts/unnati-gupta-28347b3a2_inspace-isro-rocketry-ugcPost-7532697648399818752-GvIc/) | 5 | pending | — |
 | VATSALYA SRIVASTAVA | [post 1](https://www.linkedin.com/posts/vatsalyasrivastava_cansat2026-inspace-isro-ugcPost-7524751626125959168-VxR1/) | 4 | pending | — |
 | TEAM VIKRAM REC | [post 1](https://www.linkedin.com/posts/teamvikram-inspace-cansatcompetition2026-ugcPost-7525236814664695808-eSF7/) | 4 | pending | — |
 | Om Kale | [post 1](https://www.linkedin.com/posts/omk4le_ssdf-can7usat-teamparikshit-ugcPost-7528105782308020226-q0sE/) | 4 | pending | — |
