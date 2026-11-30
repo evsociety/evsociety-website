@@ -1,26 +1,26 @@
 # Gallery research report: IN-SPACe Model Rocketry/CAN-7USAT India Student Competition 2026
 
-Prepared 29 November 2026 for the EV Society 2026 gallery (`/programs/inspace-model-rocketry-cansat/2026/gallery`).
+Prepared 29 November 2026 for the EV Society 2026 gallery (`/programs/inspace-model-rocketry-cansat/2026/gallery`). Updated 30 November 2026 with sources 66–68.
 
 ## Totals
 
 | Measure | Count | Notes |
 |---|---|---|
-| Submitted URLs | **65** | All `lnkd.in/p/…` short links, none repeated |
-| Successfully resolved URLs | **65** | Each short link returned a 301 to a LinkedIn post |
-| Unique LinkedIn posts | **65** | 65 distinct post identifiers. 3 of them repeat a story already in the set (see “Duplicates”) |
-| Accessible posts | **64** | Public page read without signing in |
-| Inaccessible posts | **1** | Source 41: LinkedIn shows it to signed-in members only, and the official embed returns 404 |
+| Submitted URLs | **68** | 67 `lnkd.in/p/…` short links and one full `linkedin.com/in/…` profile link (68), none repeated |
+| Successfully resolved URLs | **67** | Each short link returned a 301 to a LinkedIn post. Source 68 is a full link and needed no resolving |
+| Unique LinkedIn posts | **67** | 67 distinct post identifiers. 3 of them repeat a story already in the set (see “Duplicates”) |
+| Accessible posts | **66** | Public page read without signing in |
+| Inaccessible posts | **1** | Source 41: LinkedIn shows it to signed-in members only, and the official embed returns 404. Source 68 is a member profile, not a post; LinkedIn refused it (HTTP 999) |
 | Reposts | **2** | Sources 37 and 45; credited to the original publisher |
 | Video / text-only posts | **1 / 1** | Source 11 is a video; source 62 has text only |
-| Photographs identified | **426** | Media items in the 64 accessible posts, all downloaded in original order |
+| Photographs identified | **437** | Media items in the 66 accessible posts, all downloaded in original order |
 | Photographs approved for publication | **3** | Supplied by the EV Society project owner and already on the program page |
-| Duplicate photographs | **51** | Extra copies merged: 47 by matching hashes, 4 more after visual review |
-| Stories ready for publication | **60** | Published on the gallery (local build); owner sign-off still needed before deployment |
-| Stories requiring editorial review | **2** | Source 33 (different event) and source 41 (inaccessible) |
+| Duplicate photographs | **53** | Extra copies merged: 48 by matching hashes, 5 more after visual review |
+| Stories ready for publication | **62** | 60 published on 29 November 2026; sources 66 and 67 added on 30 November 2026 |
+| Stories requiring editorial review | **3** | Source 33 (different event), source 41 (inaccessible) and source 68 (a profile link, not a post) |
 | Duplicate stories (consolidated) | **3** | Source 52 repeats 47; sources 61 and 62 repeat 59 |
 
-Extraction is **not** complete: one post (41) could not be read, and any photographs it holds are not in the gallery.
+Extraction is **not** complete: one post (41) could not be read, and any photographs it holds are not in the gallery. Source 68 points to a member profile rather than a post, so it adds nothing until a specific post is supplied.
 
 ## Method
 
@@ -47,7 +47,7 @@ These **official results** were announced by IN-SPACe and posted by its Dr. Vino
 | CAN-7USAT | Dr. M.G.R. Educational and Research Institute, Chennai | C.V. Raman Global University, Bhubaneswar | BMS College of Engineering, Bengaluru | Central University of Jammu | BITS Pilani – Hyderabad Campus |
 | Model Rocketry | Nirma University, Ahmedabad | Karunya Institute of Technology and Sciences, Coimbatore | Delhi Technological University | Dwarkadas J. Sanghvi College of Engineering, Mumbai | Pimpri Chinchwad College of Engineering, Pune |
 
-The official list names institutions. Team names are linked to these results only where the institution's own post names the team: Team Dyaus (Nirma), Team MACHZONE (Karunya), DJS Impulse (DJSCE), Team Anantam/TARSR (PCCoE), Team CGUCAN (CVRGU) and Team JANUS (BITS Hyderabad). The gallery labels these **“Official result”**.
+The official list names institutions. Team names are linked to these results only where the institution's own post names the team: Team Dyaus (Nirma), Team MACHZONE (Karunya), DJS Impulse (DJSCE), Team Anantam/TARSR (PCCoE), Team CGUCAN (CVRGU) and Team JANUS (BITS Hyderabad). The one exception is Team Rocketry DTU (Delhi Technological University, source 67): a team member's post, not the institution's, claims the second runner-up place, and the IN-SPACe certificate in its photographs names the team “DTU Rocketry” of Delhi Technological University. The claim matches the official result. The gallery labels these **“Official result”**.
 
 The gallery labels everything else **“Reported by the publisher”**: grades (“Excellent”, “Good”), top-five finishes, altitudes, record counts and team counts. Team counts differ between posts (50+, 54, 76, 110, 115, 118), so the gallery doesn't state any of them as fact. No post or result implies that EV Society organised the competition.
 
@@ -55,7 +55,7 @@ Sources: [India Strategic, 6 Nov 2026](https://www.indiastrategic.in/student-sat
 
 ## Team and institution assignments
 
-A team is assigned only where a post states it. The gallery has 28 teams from 26 institutions.
+A team is assigned only where a post states it. The gallery has 30 teams from 28 institutions.
 
 - **Unnamed teams.** Three posts give an institution but no team name. Those teams are shown by institution: Dr. M.G.R. Institute (CAN-7USAT), Central University of Jammu (CAN-7USAT) and Dayananda Sagar University (Model Rocketry).
 - **Cross-post assignments.** Four authors are tied to a team because a teammate's or institution's post lists them by name. Pragati (3) and Diya Khimani (42) are listed in Charan Raj R's VayuSat post (43). Favian Fernandes (50) is listed in Mallikarjuna G H's post (34). Arnav Arora (46) is listed in the BITS Hyderabad SEDS BPHC post (45). Bhuvan Sulegaon (51) is tied to Team Aarohan, the Bangalore Institute of Technology team that Rekha P names (44).
@@ -69,6 +69,10 @@ A team is assigned only where a post states it. The gallery has 28 teams from 26
 ## Manual fallback for source 41
 
 `https://lnkd.in/p/dfs7XGND` resolves to Aadya Maheshwari's post `ugcPost-7526627389062148096`. To include it, ask the author, or an editor signed in to LinkedIn, to supply the post text and photographs with permission. Then add them as described in `GALLERY_MAINTENANCE_GUIDE.md`, under “Adding a post LinkedIn will not show”.
+
+## Source 68: a profile, not a post
+
+`https://www.linkedin.com/in/mavp309/` is a LinkedIn member profile, not a post; the member is tagged in source 49 (Mach-V, IIT Palakkad). LinkedIn refused the one public request for the page (HTTP 999), and nothing was tried beyond it. It is listed in `held.json` as restricted. To include anything from it, ask the submitter for the link to the specific post, or ask the member to supply the post text and photographs with permission.
 
 ## Every submitted URL
 
@@ -141,6 +145,9 @@ Columns: photo counts are “listed in the post / unique photos published from i
 | 63 | https://lnkd.in/p/d6JG-mTD | [7532323718337892353](https://www.linkedin.com/posts/yeshwanth-gummideli-45239137a_inspace-modelrocketry-teamshakti-ugcPost-7532323718337892353-X-5G/) | Yeshwanth Gummideli (student) | No | IN-SPACe Model Rocketry/CAN-7USAT India Student Competition 2026 | Team SHAKTI | Anurag University | 2026-11-28 | 5 / 5 | accessible | source-reported | published |
 | 64 | https://lnkd.in/p/dDrKZxJD | [7529821490549186560](https://www.linkedin.com/posts/soumya-jain-b71a80349_inspace-cansatindia2026-ssrp-ugcPost-7529821490549186560-GTQk/) | Soumya Jain (student) | No | IN-SPACe Model Rocketry/CAN-7USAT India Student Competition 2026 | Somaiya Space Research Project (SSRP) | Somaiya Vidyavihar University | 2026-11-21 | 6 / 6 | accessible | source-reported | published |
 | 65 | https://lnkd.in/p/dE-GZvSq | [7528105256350568448](https://www.linkedin.com/posts/tpo-spit_beyondtheclassroomspit-spit-spitmumbai-ugcPost-7528105256350568448-3Dev/) | S.P.I.T. Centre For Career Development (institution) | No | IN-SPACe Model Rocketry/CAN-7USAT India Student Competition 2026 | Team Altair | Sardar Patel Institute of Technology (S.P.I.T.) | 2026-11-17 | 3 / 3 | accessible | source-reported | published |
+| 66 | https://lnkd.in/p/dDXJzrSg | [7532803298618167296](https://www.linkedin.com/posts/team-studsat-nmit-58a54844b_studsat-nmit-inspace-ugcPost-7532803298618167296-dlVV/) | TEAM STUDSAT NMIT (team) | No | IN-SPACe Model Rocketry/CAN-7USAT India Student Competition 2026 | Team STUDSAT | Nitte Meenakshi Institute of Technology (NMIT) | 2026-11-29 | 6 / 6 | accessible | source-reported | published |
+| 67 | https://lnkd.in/p/dJXuvFNf | [7532733489327108096](https://www.linkedin.com/posts/aditya-singh-393a59323_proud-to-announce-that-team-rocketry-dtu-ugcPost-7532733489327108096-1soj/) | Aditya Singh (student) | No | IN-SPACe Model Rocketry/CAN-7USAT India Student Competition 2026 | Team Rocketry DTU | Delhi Technological University (DTU) | 2026-11-29 | 5 / 5 | accessible | verified | published |
+| 68 | https://www.linkedin.com/in/mavp309/ | — (a member profile, not a post) | — | — | Unknown (not a post) | — | — | — | 0 / 0 | unavailable (HTTP 999) | — | restricted (editorial review) |
 
 
 **1. Avionics and a link that held for hours** — Mahadeva .M  
@@ -364,4 +371,14 @@ As SSRP’s electronics lead, Soumya Jain designed and assembled the PCBs, plann
 
 **65. Lift-off for Team Altair** — S.P.I.T. Centre For Career Development  
 SPIT celebrates Aryan Mayekar’s place in Team Altair, one of the teams selected to launch. On 2 November the rocket reached about 1 km, deployed its CanSat and came down safely on its parachute.
+
+**66. PARTHA, from concept to launch pad** — TEAM STUDSAT NMIT  
+Team STUDSAT of Nitte Meenakshi Institute of Technology took its sounding rocket PARTHA (NSLV-D2) from first concept through the Preliminary and Critical Design Reviews, fabrication and integration to its launch at Kushinagar. The students designed and built every subsystem themselves, from the airframe and propulsion integration to custom avionics, telemetry and recovery. The team thanks the three mentors who guided it from the first stage to after the launch.
+
+**67. A four-year-old team on the national podium** — Aditya Singh  
+Aditya Singh reports that Team Rocketry DTU finished as national second runner-up in Model Rocketry, in a field of 52 teams. Taking the rocket from concept to the launch pad meant work across aerodynamics, propulsion, structures, avionics, telemetry, recovery and payload integration, through the technical reviews to the final launch. The team, about four years old, thanks Thrust Tech India for its consistent backing.  
+Achievements: Second runner-up, Model Rocketry (verified)
+
+**68. Held**  
+A LinkedIn member profile, not a post, and LinkedIn refuses automated access to profile pages (HTTP 999). Needs the link to the specific post, or content the member supplies.
 

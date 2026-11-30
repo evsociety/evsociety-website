@@ -8,5 +8,10 @@
     "sourceIndex": 41,
     "reason": "restricted",
     "note": "LinkedIn shows this post only to signed-in members (sign-up wall) and the official embed returns 404. Needs the publisher or an editor to supply the content manually."
+  },
+  {
+    "sourceIndex": 68,
+    "reason": "restricted",
+    "note": "A LinkedIn member profile, not a post: the profile of a person tagged in source 49. LinkedIn refuses automated access to profile pages (HTTP 999). Needs the link to the specific post, or content the member supplies."
   }
 ]

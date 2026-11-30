@@ -4363,9 +4363,12 @@
   {
     "id": "manish-bajaj-finale-2026-06",
     "sourceKey": "p17-07",
-    "duplicateSourceKeys": [],
+    "duplicateSourceKeys": [
+      "p67-02"
+    ],
     "postIds": [
-      "manish-bajaj-28480"
+      "manish-bajaj-28480",
+      "aditya-singh-08096"
     ],
     "kind": "photo",
     "inMainGallery": true,
@@ -4377,25 +4380,29 @@
     "thumbWidth": 480,
     "thumbHeight": 320,
     "placeholder": "#780808",
-    "title": "Team on stage holding certificates beside guests",
-    "altText": "A team on stage holding certificates beside guests.",
+    "title": "Team Rocketry DTU on stage with certificates and trophy",
+    "altText": "Team Rocketry DTU on stage with certificates and a trophy, beside guests.",
     "caption": null,
     "credit": "Manish Bajaj",
     "rightsHolder": "Manish Bajaj",
     "sourceUrls": [
-      "https://www.linkedin.com/posts/manish-bajaj-1b9a921a5_narayanirocketrycup2026-amritprayas-ugcPost-7524874866743828480-YJap/"
+      "https://www.linkedin.com/posts/manish-bajaj-1b9a921a5_narayanirocketrycup2026-amritprayas-ugcPost-7524874866743828480-YJap/",
+      "https://www.linkedin.com/posts/aditya-singh-393a59323_proud-to-announce-that-team-rocketry-dtu-ugcPost-7532733489327108096-1soj/"
     ],
     "category": "awards",
-    "alsoSharedBy": [],
-    "teamId": null,
-    "institutionId": null,
+    "alsoSharedBy": [
+      "Aditya Singh"
+    ],
+    "teamId": "team-rocketry-dtu",
+    "institutionId": "dtu",
     "rightsStatus": "pending",
     "rightsNote": "Credited to the publisher; EV Society permission not yet confirmed.",
     "featured": false,
     "hidden": false,
     "hiddenReason": null,
     "sha256": [
-      "f13167b7bb6d109e4ffd52bae3da386758aa3cd80d930f3923332ce17403c9ba"
+      "f13167b7bb6d109e4ffd52bae3da386758aa3cd80d930f3923332ce17403c9ba",
+      "cebf8406c00f2748746e6f4f8f32824d0bc42567c2b239b6704f5dd2dcc2149e"
     ],
     "dhash": "cf0d6c6ac8c967d3"
   },
@@ -9282,9 +9289,12 @@
   {
     "id": "dr-vinita-verma-finale-2026-06",
     "sourceKey": "p31-07",
-    "duplicateSourceKeys": [],
+    "duplicateSourceKeys": [
+      "p66-06"
+    ],
     "postIds": [
-      "dr-vinita-verma-51073"
+      "dr-vinita-verma-51073",
+      "team-studsat-nmit-67296"
     ],
     "kind": "photo",
     "inMainGallery": true,
@@ -9296,25 +9306,29 @@
     "thumbWidth": 480,
     "thumbHeight": 319,
     "placeholder": "#f8f8f8",
-    "title": "Students aim a handheld antenna at the sky from beneath their tent",
-    "altText": "Students aim a handheld antenna at the sky from beneath their tent.",
+    "title": "Team STUDSAT carries PARTHA to the launch area",
+    "altText": "Three members of Team STUDSAT carry the rocket PARTHA past the tents towards the launch area.",
     "caption": null,
     "credit": "Dr. Vinita Verma",
     "rightsHolder": "Dr. Vinita Verma",
     "sourceUrls": [
-      "https://www.linkedin.com/posts/dr-vinita-verma-545785323_%F0%9D%97%95%F0%9D%97%B2%F0%9D%98%86%F0%9D%97%BC%F0%9D%97%BB%F0%9D%97%B1-%F0%9D%98%81%F0%9D%97%B5%F0%9D%97%B2-%F0%9D%97%96%F0%9D%97%BC%F0%9D%98%82%F0%9D%97%BB%F0%9D%98%81%F0%9D%97%B1%F0%9D%97%BC%F0%9D%98%84%F0%9D%97%BB-%F0%9D%9F%AD%F0%9D%9F%AC-ugcPost-7526263347768451073-mtY-/"
+      "https://www.linkedin.com/posts/dr-vinita-verma-545785323_%F0%9D%97%95%F0%9D%97%B2%F0%9D%98%86%F0%9D%97%BC%F0%9D%97%BB%F0%9D%97%B1-%F0%9D%98%81%F0%9D%97%B5%F0%9D%97%B2-%F0%9D%97%96%F0%9D%97%BC%F0%9D%98%82%F0%9D%97%BB%F0%9D%98%81%F0%9D%97%B1%F0%9D%97%BC%F0%9D%98%84%F0%9D%97%BB-%F0%9D%9F%AD%F0%9D%9F%AC-ugcPost-7526263347768451073-mtY-/",
+      "https://www.linkedin.com/posts/team-studsat-nmit-58a54844b_studsat-nmit-inspace-ugcPost-7532803298618167296-dlVV/"
     ],
     "category": "launch",
-    "alsoSharedBy": [],
-    "teamId": null,
-    "institutionId": null,
+    "alsoSharedBy": [
+      "TEAM STUDSAT NMIT"
+    ],
+    "teamId": "team-studsat",
+    "institutionId": "nmit",
     "rightsStatus": "pending",
     "rightsNote": "Credited to the publisher; EV Society permission not yet confirmed.",
     "featured": false,
     "hidden": false,
     "hiddenReason": null,
     "sha256": [
-      "42bf9c794ddb1e69415c441afde33e7317c53591a40acd2ac00f809f18065ffe"
+      "42bf9c794ddb1e69415c441afde33e7317c53591a40acd2ac00f809f18065ffe",
+      "0ed55c0d4f64856d87ea17fc3f555d8b8ffbc4bb8983e4154c9fea7e66a87e58"
     ],
     "dhash": "f02cc3b125ece2e3"
   },
@@ -14566,6 +14580,357 @@
       "d62927f3aa6d7a083525b811e558e358d10c66dc63ae4c06d6591f58a9411e07"
     ],
     "dhash": "c3656454212e0808"
+  },
+  {
+    "id": "team-rocketry-dtu-model-rocketry-2026-01",
+    "sourceKey": "p67-01",
+    "duplicateSourceKeys": [],
+    "postIds": [
+      "aditya-singh-08096"
+    ],
+    "kind": "photo",
+    "inMainGallery": true,
+    "existingAsset": null,
+    "localImagePath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/full/team-rocketry-dtu-model-rocketry-2026-01.webp",
+    "thumbnailPath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/thumb/team-rocketry-dtu-model-rocketry-2026-01.webp",
+    "width": 800,
+    "height": 534,
+    "thumbWidth": 480,
+    "thumbHeight": 320,
+    "placeholder": "#f8f8f8",
+    "title": "Team Rocketry DTU on stage with guests",
+    "altText": "Team Rocketry DTU on stage in front of the IN-SPACe backdrop, with guests and officials.",
+    "caption": null,
+    "credit": "Aditya Singh",
+    "rightsHolder": "Aditya Singh",
+    "sourceUrls": [
+      "https://www.linkedin.com/posts/aditya-singh-393a59323_proud-to-announce-that-team-rocketry-dtu-ugcPost-7532733489327108096-1soj/"
+    ],
+    "category": "awards",
+    "alsoSharedBy": [],
+    "teamId": "team-rocketry-dtu",
+    "institutionId": "dtu",
+    "rightsStatus": "pending",
+    "rightsNote": "Credited to the publisher; EV Society permission not yet confirmed.",
+    "featured": false,
+    "hidden": false,
+    "hiddenReason": null,
+    "sha256": [
+      "767431105f3dcae43b9f1f3ff0142231c75ac00e522af4c2f4715c643dba9072"
+    ],
+    "dhash": "e7866cb3b2f96ee2"
+  },
+  {
+    "id": "team-rocketry-dtu-model-rocketry-2026-02",
+    "sourceKey": "p67-03",
+    "duplicateSourceKeys": [],
+    "postIds": [
+      "aditya-singh-08096"
+    ],
+    "kind": "photo",
+    "inMainGallery": true,
+    "existingAsset": null,
+    "localImagePath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/full/team-rocketry-dtu-model-rocketry-2026-02.webp",
+    "thumbnailPath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/thumb/team-rocketry-dtu-model-rocketry-2026-02.webp",
+    "width": 800,
+    "height": 600,
+    "thumbWidth": 480,
+    "thumbHeight": 360,
+    "placeholder": "#382828",
+    "title": "Certificate and trophy at the railway station",
+    "altText": "A Team Rocketry DTU member at a railway station holds the team’s IN-SPACe certificate of participation and its trophy.",
+    "caption": null,
+    "credit": "Aditya Singh",
+    "rightsHolder": "Aditya Singh",
+    "sourceUrls": [
+      "https://www.linkedin.com/posts/aditya-singh-393a59323_proud-to-announce-that-team-rocketry-dtu-ugcPost-7532733489327108096-1soj/"
+    ],
+    "category": "awards",
+    "alsoSharedBy": [],
+    "teamId": "team-rocketry-dtu",
+    "institutionId": "dtu",
+    "rightsStatus": "pending",
+    "rightsNote": "Credited to the publisher; EV Society permission not yet confirmed.",
+    "featured": false,
+    "hidden": false,
+    "hiddenReason": null,
+    "sha256": [
+      "673bb4a9a631eb809eee71b670b748fa42f1043087be22d10b9046d19af9dd58"
+    ],
+    "dhash": "83e4323338787171"
+  },
+  {
+    "id": "team-rocketry-dtu-model-rocketry-2026-03",
+    "sourceKey": "p67-04",
+    "duplicateSourceKeys": [],
+    "postIds": [
+      "aditya-singh-08096"
+    ],
+    "kind": "photo",
+    "inMainGallery": true,
+    "existingAsset": null,
+    "localImagePath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/full/team-rocketry-dtu-model-rocketry-2026-03.webp",
+    "thumbnailPath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/thumb/team-rocketry-dtu-model-rocketry-2026-03.webp",
+    "width": 864,
+    "height": 1536,
+    "thumbWidth": 480,
+    "thumbHeight": 853,
+    "placeholder": "#d8d8d8",
+    "title": "A rocket on the Thrust Tech India launch rail",
+    "altText": "A red and yellow rocket on the Thrust Tech India launch rail, with launch-site staff standing by.",
+    "caption": null,
+    "credit": "Aditya Singh",
+    "rightsHolder": "Aditya Singh",
+    "sourceUrls": [
+      "https://www.linkedin.com/posts/aditya-singh-393a59323_proud-to-announce-that-team-rocketry-dtu-ugcPost-7532733489327108096-1soj/"
+    ],
+    "category": "launch",
+    "alsoSharedBy": [],
+    "teamId": "team-rocketry-dtu",
+    "institutionId": "dtu",
+    "rightsStatus": "pending",
+    "rightsNote": "Credited to the publisher; EV Society permission not yet confirmed.",
+    "featured": false,
+    "hidden": false,
+    "hiddenReason": null,
+    "sha256": [
+      "6114f4d1a63f16c1cac1986ad111887780eab280799efe24ecca06da3aa917de"
+    ],
+    "dhash": "32d1486a6455f41c"
+  },
+  {
+    "id": "team-rocketry-dtu-model-rocketry-2026-04",
+    "sourceKey": "p67-05",
+    "duplicateSourceKeys": [],
+    "postIds": [
+      "aditya-singh-08096"
+    ],
+    "kind": "photo",
+    "inMainGallery": true,
+    "existingAsset": null,
+    "localImagePath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/full/team-rocketry-dtu-model-rocketry-2026-04.webp",
+    "thumbnailPath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/thumb/team-rocketry-dtu-model-rocketry-2026-04.webp",
+    "width": 864,
+    "height": 1536,
+    "thumbWidth": 480,
+    "thumbHeight": 853,
+    "placeholder": "#686868",
+    "title": "On the launch rail at sunset",
+    "altText": "A rocket’s nose cone on the launch rail at sunset, with people walking across the pad.",
+    "caption": null,
+    "credit": "Aditya Singh",
+    "rightsHolder": "Aditya Singh",
+    "sourceUrls": [
+      "https://www.linkedin.com/posts/aditya-singh-393a59323_proud-to-announce-that-team-rocketry-dtu-ugcPost-7532733489327108096-1soj/"
+    ],
+    "category": "launch",
+    "alsoSharedBy": [],
+    "teamId": "team-rocketry-dtu",
+    "institutionId": "dtu",
+    "rightsStatus": "pending",
+    "rightsNote": "Credited to the publisher; EV Society permission not yet confirmed.",
+    "featured": true,
+    "hidden": false,
+    "hiddenReason": null,
+    "sha256": [
+      "d011931a45bbdf75475f29728c69fd2e9baf70ac9d4ca26322226f3470deaff9"
+    ],
+    "dhash": "3f1f2f59d39b6878"
+  },
+  {
+    "id": "team-studsat-model-rocketry-2026-01",
+    "sourceKey": "p66-01",
+    "duplicateSourceKeys": [],
+    "postIds": [
+      "team-studsat-nmit-67296"
+    ],
+    "kind": "photo",
+    "inMainGallery": true,
+    "existingAsset": null,
+    "localImagePath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/full/team-studsat-model-rocketry-2026-01.webp",
+    "thumbnailPath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/thumb/team-studsat-model-rocketry-2026-01.webp",
+    "width": 800,
+    "height": 532,
+    "thumbWidth": 480,
+    "thumbHeight": 319,
+    "placeholder": "#786868",
+    "title": "Team STUDSAT on stage with PARTHA",
+    "altText": "Team STUDSAT on stage in front of the IN-SPACe backdrop, holding their certificates and the rocket PARTHA, with guests.",
+    "caption": null,
+    "credit": "TEAM STUDSAT NMIT",
+    "rightsHolder": "TEAM STUDSAT NMIT",
+    "sourceUrls": [
+      "https://www.linkedin.com/posts/team-studsat-nmit-58a54844b_studsat-nmit-inspace-ugcPost-7532803298618167296-dlVV/"
+    ],
+    "category": "awards",
+    "alsoSharedBy": [],
+    "teamId": "team-studsat",
+    "institutionId": "nmit",
+    "rightsStatus": "pending",
+    "rightsNote": "Credited to the publisher; EV Society permission not yet confirmed.",
+    "featured": false,
+    "hidden": false,
+    "hiddenReason": null,
+    "sha256": [
+      "d62a0d302a1b89a171158c478a59d24190b041e3ef7ee38c090d575ec94ba4f8"
+    ],
+    "dhash": "1a0f2dd353342cc2"
+  },
+  {
+    "id": "team-studsat-model-rocketry-2026-02",
+    "sourceKey": "p66-02",
+    "duplicateSourceKeys": [],
+    "postIds": [
+      "team-studsat-nmit-67296"
+    ],
+    "kind": "photo",
+    "inMainGallery": true,
+    "existingAsset": null,
+    "localImagePath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/full/team-studsat-model-rocketry-2026-02.webp",
+    "thumbnailPath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/thumb/team-studsat-model-rocketry-2026-02.webp",
+    "width": 800,
+    "height": 600,
+    "thumbWidth": 480,
+    "thumbHeight": 360,
+    "placeholder": "#e8d8c8",
+    "title": "Team STUDSAT with PARTHA in the competition tent",
+    "altText": "Team STUDSAT stands beside the rocket PARTHA in the competition tent.",
+    "caption": null,
+    "credit": "TEAM STUDSAT NMIT",
+    "rightsHolder": "TEAM STUDSAT NMIT",
+    "sourceUrls": [
+      "https://www.linkedin.com/posts/team-studsat-nmit-58a54844b_studsat-nmit-inspace-ugcPost-7532803298618167296-dlVV/"
+    ],
+    "category": "teams",
+    "alsoSharedBy": [],
+    "teamId": "team-studsat",
+    "institutionId": "nmit",
+    "rightsStatus": "pending",
+    "rightsNote": "Credited to the publisher; EV Society permission not yet confirmed.",
+    "featured": false,
+    "hidden": false,
+    "hiddenReason": null,
+    "sha256": [
+      "3b87c0d30420338f8875d6f5eb7493bce0f2afcef5234b296122897ccc00fd43"
+    ],
+    "dhash": "3ec2ccceb6eac2a6"
+  },
+  {
+    "id": "team-studsat-model-rocketry-2026-03",
+    "sourceKey": "p66-03",
+    "duplicateSourceKeys": [],
+    "postIds": [
+      "team-studsat-nmit-67296"
+    ],
+    "kind": "photo",
+    "inMainGallery": true,
+    "existingAsset": null,
+    "localImagePath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/full/team-studsat-model-rocketry-2026-03.webp",
+    "thumbnailPath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/thumb/team-studsat-model-rocketry-2026-03.webp",
+    "width": 800,
+    "height": 600,
+    "thumbWidth": 480,
+    "thumbHeight": 360,
+    "placeholder": "#988878",
+    "title": "Team STUDSAT with the recovered rocket and its parachute",
+    "altText": "Team STUDSAT gives a thumbs up beside the recovered sections of PARTHA and its orange parachute at the launch site.",
+    "caption": null,
+    "credit": "TEAM STUDSAT NMIT",
+    "rightsHolder": "TEAM STUDSAT NMIT",
+    "sourceUrls": [
+      "https://www.linkedin.com/posts/team-studsat-nmit-58a54844b_studsat-nmit-inspace-ugcPost-7532803298618167296-dlVV/"
+    ],
+    "category": "launch",
+    "alsoSharedBy": [],
+    "teamId": "team-studsat",
+    "institutionId": "nmit",
+    "rightsStatus": "pending",
+    "rightsNote": "Credited to the publisher; EV Society permission not yet confirmed.",
+    "featured": false,
+    "hidden": false,
+    "hiddenReason": null,
+    "sha256": [
+      "d358631944cc0524f24ad1b39100cad78bde5ad0ea3bb6caf01bef8f01883ec2"
+    ],
+    "dhash": "6e9e30d9dcdc7234"
+  },
+  {
+    "id": "team-studsat-model-rocketry-2026-04",
+    "sourceKey": "p66-04",
+    "duplicateSourceKeys": [],
+    "postIds": [
+      "team-studsat-nmit-67296"
+    ],
+    "kind": "photo",
+    "inMainGallery": true,
+    "existingAsset": null,
+    "localImagePath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/full/team-studsat-model-rocketry-2026-04.webp",
+    "thumbnailPath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/thumb/team-studsat-model-rocketry-2026-04.webp",
+    "width": 864,
+    "height": 1536,
+    "thumbWidth": 480,
+    "thumbHeight": 853,
+    "placeholder": "#e8e8e8",
+    "title": "PARTHA on the launch rail",
+    "altText": "PARTHA stands on the launch rail, with fields beyond the pad.",
+    "caption": null,
+    "credit": "TEAM STUDSAT NMIT",
+    "rightsHolder": "TEAM STUDSAT NMIT",
+    "sourceUrls": [
+      "https://www.linkedin.com/posts/team-studsat-nmit-58a54844b_studsat-nmit-inspace-ugcPost-7532803298618167296-dlVV/"
+    ],
+    "category": "launch",
+    "alsoSharedBy": [],
+    "teamId": "team-studsat",
+    "institutionId": "nmit",
+    "rightsStatus": "pending",
+    "rightsNote": "Credited to the publisher; EV Society permission not yet confirmed.",
+    "featured": true,
+    "hidden": false,
+    "hiddenReason": null,
+    "sha256": [
+      "8c0e1f43d88596193dbc77d9e3576889ff7d101f055c4223429ea8c9b215beeb"
+    ],
+    "dhash": "2034301012dbf1f0"
+  },
+  {
+    "id": "team-studsat-model-rocketry-2026-05",
+    "sourceKey": "p66-05",
+    "duplicateSourceKeys": [],
+    "postIds": [
+      "team-studsat-nmit-67296"
+    ],
+    "kind": "photo",
+    "inMainGallery": true,
+    "existingAsset": null,
+    "localImagePath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/full/team-studsat-model-rocketry-2026-05.webp",
+    "thumbnailPath": "/images/programs/inspace-model-rocketry-cansat/2026/gallery/thumb/team-studsat-model-rocketry-2026-05.webp",
+    "width": 960,
+    "height": 1280,
+    "thumbWidth": 480,
+    "thumbHeight": 640,
+    "placeholder": "#f8e8d8",
+    "title": "PARTHA after its pre-flight check",
+    "altText": "Close-up of PARTHA lying in the tent, carrying a Thrust Tech India pre-flight approval sticker.",
+    "caption": null,
+    "credit": "TEAM STUDSAT NMIT",
+    "rightsHolder": "TEAM STUDSAT NMIT",
+    "sourceUrls": [
+      "https://www.linkedin.com/posts/team-studsat-nmit-58a54844b_studsat-nmit-inspace-ugcPost-7532803298618167296-dlVV/"
+    ],
+    "category": "engineering",
+    "alsoSharedBy": [],
+    "teamId": "team-studsat",
+    "institutionId": "nmit",
+    "rightsStatus": "pending",
+    "rightsNote": "Credited to the publisher; EV Society permission not yet confirmed.",
+    "featured": false,
+    "hidden": false,
+    "hiddenReason": null,
+    "sha256": [
+      "0de1d747a2f6f8c95d90f8f922aeabdccc0c3949f85d17703ba1ec3c1246729c"
+    ],
+    "dhash": "8f8d0d0d6802020f"
   },
   {
     "id": "team-dyaus-model-rocketry-2026-launch-rail",

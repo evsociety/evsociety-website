@@ -205,11 +205,12 @@ async function run() {
         // 9. Search
         await test('09 search works', async (ctx) => {
             const page = await open(ctx, GALLERY);
+            const all = Number((await status(page)).match(/\d+/)[0]);
             await page.getByRole('searchbox').fill('Dyaus');
             await page.waitForTimeout(200);
             const text = await status(page);
             const n = Number(text.match(/\d+/)[0]);
-            check(n > 0 && n < 261, `unexpected result count: ${text}`);
+            check(n > 0 && n < all, `unexpected result count: ${text} (of ${all})`);
             check(params(page).get('q') === 'Dyaus', 'q not in URL');
         });
 
@@ -291,14 +292,16 @@ async function run() {
             const page = await open(ctx, GALLERY);
             await toGrid(page);
             await page.locator('[data-photo-id]').first().click();
-            // "Photograph 1 of 261: title", as announced to screen readers
-            const position = async () => Number((await viewer(page).locator('[aria-live="polite"]').textContent()).match(/(\d+)\s*\/?\s*of/)[1]);
+            // "Photograph 1 of 270: title", as announced to screen readers
+            const live = async () => viewer(page).locator('[aria-live="polite"]').textContent();
+            const position = async () => Number((await live()).match(/(\d+)\s*\/?\s*of/)[1]);
+            const total = Number((await live()).match(/of\s+(\d+)/)[1]);
             check((await position()) === 1, 'did not start at 1');
             await viewer(page).getByRole('button', { name: 'Next photograph' }).click();
             check((await position()) === 2, 'Next did not advance');
             await viewer(page).getByRole('button', { name: 'Previous photograph' }).click();
             await viewer(page).getByRole('button', { name: 'Previous photograph' }).click();
-            check((await position()) === 261, 'Previous did not wrap to the last photograph');
+            check(total > 1 && (await position()) === total, 'Previous did not wrap to the last photograph');
             await page.keyboard.press('ArrowRight');
             check((await position()) === 1, 'arrow key did not advance');
         });

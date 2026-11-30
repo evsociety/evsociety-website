@@ -24,5 +24,7 @@
   { "id": "cvrgu", "name": "C.V. Raman Global University", "place": "Bhubaneswar" },
   { "id": "gsss", "name": "GSSS Institute of Engineering and Technology for Women", "place": "Mysuru" },
   { "id": "mgr", "name": "Dr. M.G.R. Educational and Research Institute", "place": "Chennai" },
-  { "id": "cuj", "name": "Central University of Jammu", "place": "Jammu" }
+  { "id": "cuj", "name": "Central University of Jammu", "place": "Jammu" },
+  { "id": "nmit", "name": "Nitte Meenakshi Institute of Technology (NMIT)", "place": null },
+  { "id": "dtu", "name": "Delhi Technological University (DTU)", "place": null }
 ]

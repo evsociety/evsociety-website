@@ -2349,5 +2349,85 @@
     "verificationStatus": "source-reported",
     "publicationStatus": "published",
     "duplicateOf": null
+  },
+  {
+    "id": "team-studsat-nmit-67296",
+    "sourceIndex": 66,
+    "originalShortUrl": "https://lnkd.in/p/dDXJzrSg",
+    "canonicalUrl": "https://www.linkedin.com/posts/team-studsat-nmit-58a54844b_studsat-nmit-inspace-ugcPost-7532803298618167296-dlVV/",
+    "linkedinPostId": "7532803298618167296",
+    "authorName": "TEAM STUDSAT NMIT",
+    "authorProfileUrl": "https://in.linkedin.com/in/team-studsat-nmit-58a54844b",
+    "authorType": "team",
+    "repostedBy": null,
+    "title": "PARTHA, from concept to launch pad",
+    "editorialSummary": "Team STUDSAT of Nitte Meenakshi Institute of Technology took its sounding rocket PARTHA (NSLV-D2) from first concept through the Preliminary and Critical Design Reviews, fabrication and integration to its launch at Kushinagar. The students designed and built every subsystem themselves, from the airframe and propulsion integration to custom avionics, telemetry and recovery. The team thanks the three mentors who guided it from the first stage to after the launch.",
+    "publishedAt": "2026-11-29T13:50:59.353Z",
+    "teamId": "team-studsat",
+    "institutionId": "nmit",
+    "category": "model-rocketry",
+    "eventName": "IN-SPACe Model Rocketry/CAN-7USAT India Student Competition 2026",
+    "eventAlias": null,
+    "categories": [
+      "model-rocketry",
+      "engineering",
+      "launch"
+    ],
+    "achievements": [],
+    "engineeringTopics": [
+      "structures",
+      "avionics",
+      "telemetry",
+      "recovery"
+    ],
+    "mediaType": "photos",
+    "featuredTopic": null,
+    "teamNote": null,
+    "accessStatus": "accessible",
+    "verificationStatus": "source-reported",
+    "publicationStatus": "published",
+    "duplicateOf": null
+  },
+  {
+    "id": "aditya-singh-08096",
+    "sourceIndex": 67,
+    "originalShortUrl": "https://lnkd.in/p/dJXuvFNf",
+    "canonicalUrl": "https://www.linkedin.com/posts/aditya-singh-393a59323_proud-to-announce-that-team-rocketry-dtu-ugcPost-7532733489327108096-1soj/",
+    "linkedinPostId": "7532733489327108096",
+    "authorName": "Aditya Singh",
+    "authorProfileUrl": "https://in.linkedin.com/in/aditya-singh-393a59323",
+    "authorType": "student",
+    "repostedBy": null,
+    "title": "A four-year-old team on the national podium",
+    "editorialSummary": "Aditya Singh reports that Team Rocketry DTU finished as national second runner-up in Model Rocketry, in a field of 52 teams. Taking the rocket from concept to the launch pad meant work across aerodynamics, propulsion, structures, avionics, telemetry, recovery and payload integration, through the technical reviews to the final launch. The team, about four years old, thanks Thrust Tech India for its consistent backing.",
+    "publishedAt": "2026-11-29T09:13:35.950Z",
+    "teamId": "team-rocketry-dtu",
+    "institutionId": "dtu",
+    "category": "model-rocketry",
+    "eventName": "IN-SPACe Model Rocketry/CAN-7USAT India Student Competition 2026",
+    "eventAlias": null,
+    "categories": [
+      "model-rocketry",
+      "awards",
+      "launch"
+    ],
+    "achievements": [
+      {
+        "label": "Second runner-up, Model Rocketry",
+        "verification": "verified"
+      }
+    ],
+    "engineeringTopics": [
+      "avionics",
+      "recovery",
+      "payload"
+    ],
+    "mediaType": "photos",
+    "featuredTopic": null,
+    "teamNote": null,
+    "accessStatus": "accessible",
+    "verificationStatus": "verified",
+    "publicationStatus": "published",
+    "duplicateOf": null
   }
 ]

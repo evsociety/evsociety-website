@@ -908,5 +908,47 @@
     "hasVideo": false,
     "postId": "s-p-i-t-centre-for-career-development-68448",
     "status": "published"
+  },
+  {
+    "sourceIndex": 66,
+    "originalShortUrl": "https://lnkd.in/p/dDXJzrSg",
+    "resolved": true,
+    "canonicalUrl": "https://www.linkedin.com/posts/team-studsat-nmit-58a54844b_studsat-nmit-inspace-ugcPost-7532803298618167296-dlVV/",
+    "linkedinPostId": "7532803298618167296",
+    "accessStatus": "accessible",
+    "isRepost": false,
+    "repostedBy": null,
+    "photosListed": 6,
+    "hasVideo": false,
+    "postId": "team-studsat-nmit-67296",
+    "status": "published"
+  },
+  {
+    "sourceIndex": 67,
+    "originalShortUrl": "https://lnkd.in/p/dJXuvFNf",
+    "resolved": true,
+    "canonicalUrl": "https://www.linkedin.com/posts/aditya-singh-393a59323_proud-to-announce-that-team-rocketry-dtu-ugcPost-7532733489327108096-1soj/",
+    "linkedinPostId": "7532733489327108096",
+    "accessStatus": "accessible",
+    "isRepost": false,
+    "repostedBy": null,
+    "photosListed": 5,
+    "hasVideo": false,
+    "postId": "aditya-singh-08096",
+    "status": "published"
+  },
+  {
+    "sourceIndex": 68,
+    "originalShortUrl": "https://www.linkedin.com/in/mavp309/",
+    "resolved": true,
+    "canonicalUrl": "https://www.linkedin.com/in/mavp309/",
+    "linkedinPostId": null,
+    "accessStatus": "unavailable",
+    "isRepost": false,
+    "repostedBy": null,
+    "photosListed": 0,
+    "hasVideo": false,
+    "postId": null,
+    "status": "restricted"
   }
 ]

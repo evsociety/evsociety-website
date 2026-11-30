@@ -2,7 +2,7 @@
 // Content ingestion for the 2026 IN-SPACe Model Rocketry/CAN-7USAT gallery.
 // See docs/gallery/GALLERY_MAINTENANCE_GUIDE.md for the full editorial workflow.
 //
-//   npm run gallery -- resolve      Resolve the lnkd.in short links in urls.txt
+//   npm run gallery -- resolve      Resolve the lnkd.in short links in urls.txt (full linkedin.com links are kept as they are)
 //   npm run gallery -- fetch        Fetch each post's public page (cached; no sign-in, no bypass)
 //   npm run gallery -- extract      Read author, date, text and photo list from each page
 //   npm run gallery -- download     Download each post's photos, one at a time, into the private research folder
@@ -61,6 +61,11 @@ export function postIdFromUrl(url) {
     return m ? m[1] : null;
 }
 
+// A full linkedin.com link is already its own destination; only short links need resolving
+export function isFullLinkedInUrl(url) {
+    return /^https:\/\/([a-z]{2,3}\.|www\.)?linkedin\.com\//.test(url ?? '');
+}
+
 export function canonicalPostUrl(url) {
     if (!url) return null;
     const u = new URL(url);
@@ -103,13 +108,18 @@ async function resolve() {
         }
         let status = 0;
         let location = null;
-        try {
-            const res = await fetch(shortUrl, { redirect: 'manual', headers: { 'user-agent': USER_AGENT } });
-            status = res.status;
-            location = res.headers.get('location');
-        } catch (e) {
-            status = -1;
-            console.warn(`  ${n}: ${e.message}`);
+        if (isFullLinkedInUrl(shortUrl)) {
+            status = null;
+            location = shortUrl;
+        } else {
+            try {
+                const res = await fetch(shortUrl, { redirect: 'manual', headers: { 'user-agent': USER_AGENT } });
+                status = res.status;
+                location = res.headers.get('location');
+            } catch (e) {
+                status = -1;
+                console.warn(`  ${n}: ${e.message}`);
+            }
         }
         const canonicalUrl = canonicalPostUrl(location);
         out.push({ n, shortUrl, status, location, canonicalUrl, linkedinPostId: postIdFromUrl(location) });

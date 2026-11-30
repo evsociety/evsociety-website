@@ -29,6 +29,8 @@ The site never contacts LinkedIn while rendering. Everything comes from the file
    npm run gallery -- extract
    ```
    `fetch` reports each post as `accessible`, `restricted` (sign-up wall) or `unavailable`. Restricted posts go to the manual process below.
+
+   A full `linkedin.com` link is used as it is, with no resolving. If someone sends a profile link (`linkedin.com/in/…`) rather than a post, LinkedIn refuses it (HTTP 999). Add it to `held.json` with `"reason": "restricted"` and ask for the specific post link instead (source 68 is an example).
 3. **Check the event.** Read the post in `.data/gallery-research/2026/extracted.json`. If it is about a different event, add it to `src/data/gallery/2026/held.json` with `"reason": "held"` and a note, and stop.
 4. **Write the story.** Add an entry to `src/data/gallery/2026/posts.json`. Copy an existing entry and set:
    - `sourceIndex`: the line number in `urls.txt`

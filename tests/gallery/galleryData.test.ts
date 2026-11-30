@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { buildGalleryModel, getGallery2026 } from '@/lib/gallery/data';
 import type { GalleryPhotoRecord, GalleryPostRecord, GalleryTeamRecord } from '@/lib/gallery/types';
-import { validateDataset, postIdFromUrl, canonicalPostUrl } from '../../scripts/gallery-ingest.mjs';
+import { validateDataset, postIdFromUrl, canonicalPostUrl, isFullLinkedInUrl } from '../../scripts/gallery-ingest.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const dataDir = path.join(root, 'src/data/gallery/2026');
@@ -105,6 +105,14 @@ describe('ingestion helpers', () => {
         expect(postIdFromUrl('https://www.linkedin.com/feed/update/urn:li:activity:7526377778653409280/')).toBe('7526377778653409280');
         expect(canonicalPostUrl('https://www.linkedin.com/posts/a-b/?utm_source=share&rcm=abc')).toBe('https://www.linkedin.com/posts/a-b/');
     });
+
+    it('resolves only short links and keeps full LinkedIn links as they are', () => {
+        expect(isFullLinkedInUrl('https://www.linkedin.com/in/someone/')).toBe(true);
+        expect(isFullLinkedInUrl('https://in.linkedin.com/posts/a-b/')).toBe(true);
+        expect(isFullLinkedInUrl('https://lnkd.in/p/dDXJzrSg')).toBe(false);
+        expect(isFullLinkedInUrl('not a url')).toBe(false);
+        expect(isFullLinkedInUrl('https://linkedin.com.example.org/x')).toBe(false);
+    });
 });
 
 describe('2026 gallery dataset', () => {
@@ -118,9 +126,9 @@ describe('2026 gallery dataset', () => {
         expect(validateDataset({ posts, photos, teams, institutions, sourcesList: sources })).toEqual([]);
     });
 
-    it('accounts for every one of the 65 submitted links exactly once', () => {
-        expect(sources).toHaveLength(65);
-        expect(new Set(sources.map((s) => s.originalShortUrl)).size).toBe(65);
+    it('accounts for every one of the 68 submitted links exactly once', () => {
+        expect(sources).toHaveLength(68);
+        expect(new Set(sources.map((s) => s.originalShortUrl)).size).toBe(68);
         for (const s of sources) expect(['published', 'duplicate', 'held', 'restricted']).toContain(s.status);
     });
 
