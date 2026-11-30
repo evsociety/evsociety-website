@@ -1,4 +1,4 @@
-import { SPACE_PROGRAM, recipientName, type AwardRecipient } from '@/data/programs/space-innovation/program.config';
+import { SPACE_PROGRAM, recipientName, type AwardRecipient, type AwardRecipientMember } from '@/data/programs/space-innovation/program.config';
 import type { PublicTeam } from '@/lib/competitions/model';
 import type { CompetitionDefinition } from './types';
 
@@ -7,7 +7,7 @@ import type { CompetitionDefinition } from './types';
 function recipientTeam(categoryId: string, recipient: AwardRecipient): PublicTeam {
     const name = recipientName(recipient);
     const [photo] = recipient.photos;
-    const person = (memberName: string) => ({ role: 'member' as const, name: memberName, photoUrl: null, linkedin: null, email: null, phone: null });
+    const person = (member: AwardRecipientMember) => ({ role: 'member' as const, name: member.name, photoUrl: null, linkedin: member.linkedin ?? null, email: null, phone: null });
     return {
         slug: recipient.slug,
         year: recipient.year,

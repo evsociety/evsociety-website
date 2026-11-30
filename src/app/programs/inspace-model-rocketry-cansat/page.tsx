@@ -206,9 +206,9 @@ function AwardRecipientFeature({ award, winner }: { award: ProgramAward; winner:
                             </summary>
                             <ul className="grid grid-cols-1 gap-x-3 gap-y-1 px-4 pb-4 min-[360px]:grid-cols-2">
                                 {winner.members.map((member) => (
-                                    <li key={member} className="flex items-center gap-2.5 py-1.5 text-sm font-medium text-gray-900">
+                                    <li key={member.name} className="flex items-center gap-2.5 py-1.5 text-sm font-medium text-gray-900">
                                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-                                        {member}
+                                        {member.name}
                                     </li>
                                 ))}
                             </ul>
@@ -219,9 +219,9 @@ function AwardRecipientFeature({ award, winner }: { award: ProgramAward; winner:
                             </h4>
                             <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                                 {winner.members.map((member) => (
-                                    <li key={member} className="flex items-center gap-3 rounded-xl bg-off-white px-4 py-3 font-medium text-gray-900">
+                                    <li key={member.name} className="flex items-center gap-3 rounded-xl bg-off-white px-4 py-3 font-medium text-gray-900">
                                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-                                        {member}
+                                        {member.name}
                                     </li>
                                 ))}
                             </ul>

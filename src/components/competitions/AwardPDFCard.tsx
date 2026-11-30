@@ -39,10 +39,11 @@ export default function AwardPDFCard({ award, categoryLabel, competitionId = '',
     const titleId = `award-${award.awardId}`;
     return (
         <article aria-labelledby={titleId} className={`flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm ${horizontal ? 'sm:flex-row' : ''}`}>
+            {/* The drawn document placeholder is decorative; phones skip it */}
             <div
                 className={`relative bg-off-white ${photo
                     ? horizontal ? 'aspect-[3/2] sm:aspect-auto sm:w-80 sm:shrink-0 lg:w-96' : 'aspect-[3/2]'
-                    : horizontal ? 'aspect-[4/3] sm:aspect-auto sm:w-52 sm:shrink-0' : 'aspect-[4/3]'}`}
+                    : horizontal ? 'aspect-[4/3] sm:aspect-auto sm:w-52 sm:shrink-0' : 'aspect-[4/3]'} ${!photo && !award.thumbnailUrl ? 'max-sm:hidden' : ''}`}
             >
                 {photo ? (
                     <Image

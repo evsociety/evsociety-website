@@ -65,6 +65,9 @@ const COMPACT_HEADER_PATHS = new Set([
     '/programs/inspace-model-rocketry-cansat',
     '/programs/inspace-model-rocketry-cansat/2026/gallery',
 ]);
+// …and every page below these (the competition's team profiles)
+const COMPACT_HEADER_PREFIXES = ['/programs/inspace-model-rocketry-cansat/teams/'];
+const isCompactHeaderPath = (pathname: string) => COMPACT_HEADER_PATHS.has(pathname) || COMPACT_HEADER_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 
 export default function Navbar({ onSearchClick }: { onSearchClick: () => void }) {
     const [isOpen, setIsOpen] = useState(false);
@@ -74,7 +77,7 @@ export default function Navbar({ onSearchClick }: { onSearchClick: () => void })
     const desktopNavRef = useRef<HTMLDivElement>(null);
     const menuButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
     const pathname = usePathname();
-    const compact = COMPACT_HEADER_PATHS.has(pathname);
+    const compact = isCompactHeaderPath(pathname);
     const iconButtonSize = compact ? 'h-11 w-11 lg:h-10 lg:w-10' : 'h-10 w-10';
 
     // Check if user is admin

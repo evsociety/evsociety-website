@@ -16,15 +16,14 @@ interface Props {
     competition: CompetitionDefinition;
     /** Present the team's standing in this category (category winners pages) */
     categoryId?: string;
-    /** feature: a section on a winners page; page: the main content of the team's own page */
-    variant?: 'feature' | 'page';
     priorityPhoto?: boolean;
 }
 
-// Editorial presentation of one team: identity, verified standing and its source, the approved
-// group photograph, the engineering team, mentors and share actions. Only fields that were
-// approved and consented to are present in `team`; empty sections are left out entirely.
-export default function TeamShowcase({ team, competition, categoryId, variant = 'feature', priorityPhoto = false }: Props) {
+// Editorial presentation of one team on a winners page: identity, verified standing and its source,
+// the approved group photograph, the engineering team, mentors and share actions. Only fields that
+// were approved and consented to are present in `team`; empty sections are left out entirely.
+// The team's own page lays out the same facts itself (teams/[teamSlug]/page.tsx).
+export default function TeamShowcase({ team, competition, categoryId, priorityPhoto = false }: Props) {
     const paths = competitionPaths(competition);
     const recognition = recognitionOf(team, competition, categoryId);
     const profileUrl = `${SITE_URL}${paths.team(team.slug)}`;
@@ -35,33 +34,30 @@ export default function TeamShowcase({ team, competition, categoryId, variant = 
     const analytics = { competition_id: competition.id, competition_year: team.year, category: recognition?.category.categoryId, team_slug: team.slug };
 
     return (
-        <article aria-labelledby={headingId} className={variant === 'feature' ? 'rounded-3xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8 lg:p-10' : ''}>
-            {variant === 'feature' && (
-                <header className="flex flex-col gap-6 sm:flex-row sm:items-start">
-                    <TeamMonogram name={team.name} logoUrl={team.teamLogoUrl} size="lg" />
-                    <div className="min-w-0 flex-1">
-                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-700">
-                            {standingLabel}{recognition ? ` · ${recognition.categoryLabel}` : ''} · {team.year}
-                        </p>
-                        <h2 id={headingId} className="mt-3 break-words text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-                            <Link href={paths.team(team.slug)} className="rounded hover:text-primary">{team.name}</Link>
-                        </h2>
-                        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-gray-600">
-                            {team.teamCode && <span className="rounded-md bg-gray-100 px-2.5 py-1 font-mono text-sm font-semibold tracking-wide text-gray-800">{team.teamCode}</span>}
-                            {team.college && (
-                                <span className="inline-flex items-start gap-1.5">
-                                    <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-gray-400" aria-hidden="true" />
-                                    {team.college}
-                                </span>
-                            )}
-                        </div>
+        <article aria-labelledby={headingId} className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8 lg:p-10">
+            <header className="flex flex-col gap-6 sm:flex-row sm:items-start">
+                <TeamMonogram name={team.name} logoUrl={team.teamLogoUrl} size="lg" />
+                <div className="min-w-0 flex-1">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-700">
+                        {standingLabel}{recognition ? ` · ${recognition.categoryLabel}` : ''} · {team.year}
+                    </p>
+                    <h2 id={headingId} className="mt-3 break-words text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                        <Link href={paths.team(team.slug)} className="rounded hover:text-primary">{team.name}</Link>
+                    </h2>
+                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-gray-600">
+                        {team.teamCode && <span className="rounded-md bg-gray-100 px-2.5 py-1 font-mono text-sm font-semibold tracking-wide text-gray-800">{team.teamCode}</span>}
+                        {team.college && (
+                            <span className="inline-flex items-start gap-1.5">
+                                <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-gray-400" aria-hidden="true" />
+                                {team.college}
+                            </span>
+                        )}
                     </div>
-                </header>
-            )}
-            {variant === 'page' && <h2 id={headingId} className="sr-only">{teamDisplayName(team)}</h2>}
+                </div>
+            </header>
 
             {recognition && recognition.stage !== 'registered' && (
-                <section aria-label="Verified achievement" className={`${variant === 'feature' ? 'mt-8' : ''} rounded-2xl border border-gold-200 bg-gold-50 p-5 sm:p-6`}>
+                <section aria-label="Verified achievement" className="mt-8 rounded-2xl border border-gold-200 bg-gold-50 p-5 sm:p-6">
                     <div className="flex items-start gap-3">
                         <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold-700" aria-hidden="true" />
                         <div className="min-w-0">
@@ -105,7 +101,7 @@ export default function TeamShowcase({ team, competition, categoryId, variant = 
                 </ul>
             )}
 
-            {team.teamPhoto && variant === 'feature' && (
+            {team.teamPhoto && (
                 <div className="mt-8">
                     <GroupPhoto image={team.teamPhoto} priority={priorityPhoto} caption={`${team.name} · ${competition.shortName} ${team.year}`} sizes="(min-width: 1200px) 1040px, (min-width: 640px) 90vw, 100vw" />
                 </div>
@@ -155,15 +151,13 @@ export default function TeamShowcase({ team, competition, categoryId, variant = 
                 </section>
             )}
 
-            {variant === 'feature' && (
-                <div className="mt-8">
-                    <Link href={paths.team(team.slug)} className="inline-flex min-h-11 items-center gap-1.5 rounded font-semibold text-primary hover:underline">
-                        Open the team profile
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        <span className="sr-only">: {team.name}</span>
-                    </Link>
-                </div>
-            )}
+            <div className="mt-8">
+                <Link href={paths.team(team.slug)} className="inline-flex min-h-11 items-center gap-1.5 rounded font-semibold text-primary hover:underline">
+                    Open the team profile
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <span className="sr-only">: {team.name}</span>
+                </Link>
+            </div>
         </article>
     );
 }

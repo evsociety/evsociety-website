@@ -6,6 +6,8 @@ const SIZES = {
     md: 'h-16 w-16 text-lg',
     lg: 'h-24 w-24 text-2xl',
     xl: 'h-32 w-32 text-3xl',
+    // 48 px in a phone list row, 96 px on a card from 640 px up
+    card: 'h-12 w-12 text-base sm:h-24 sm:w-24 sm:text-2xl',
 } as const;
 
 export function initialsOf(name: string): string {
@@ -16,11 +18,12 @@ export function initialsOf(name: string): string {
     return (first + last).toUpperCase();
 }
 
-export default function DefaultProfileAvatar({ name, size = 'md', shape = 'circle' }: { name: string; size?: keyof typeof SIZES; shape?: 'circle' | 'rounded' }) {
+// `decorative`: the name is already given next to it (for example inside a link), so the
+// placeholder is hidden from assistive technology instead of repeating it
+export default function DefaultProfileAvatar({ name, size = 'md', shape = 'circle', decorative = false }: { name: string; size?: keyof typeof SIZES; shape?: 'circle' | 'rounded'; decorative?: boolean }) {
     return (
         <span
-            role="img"
-            aria-label={`${name} (no photograph)`}
+            {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': `${name} (no photograph)` })}
             className={`relative inline-grid shrink-0 place-items-center overflow-hidden bg-navy font-semibold tracking-wide text-primary-300 ${SIZES[size]} ${shape === 'circle' ? 'rounded-full' : 'rounded-2xl'}`}
         >
             <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 h-full w-full text-white/10" fill="none" stroke="currentColor" strokeWidth="1">

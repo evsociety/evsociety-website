@@ -56,10 +56,11 @@ export default function ShareControls({ url, title, caption, cardUrl, cardFileNa
     };
 
     const dark = tone === 'dark';
-    const btn = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors motion-reduce:transition-none ${dark ? 'bg-white/10 text-white ring-1 ring-white/15 hover:bg-white/15' : 'bg-white text-gray-800 ring-1 ring-gray-300 hover:ring-primary hover:text-primary'}`;
+    // Phones: a two-column grid of equal buttons (one column below 360 px), the recognition card first
+    const btn = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold max-sm:w-full max-sm:px-3 transition-colors motion-reduce:transition-none ${dark ? 'bg-white/10 text-white ring-1 ring-white/15 hover:bg-white/15' : 'bg-white text-gray-800 ring-1 ring-gray-300 hover:ring-primary hover:text-primary'}`;
     return (
         <div>
-            <ul className="flex flex-wrap gap-2.5" aria-label="Share this team profile">
+            <ul className="flex flex-wrap gap-2.5 max-sm:grid max-sm:grid-cols-1 min-[360px]:max-sm:grid-cols-2" aria-label="Share this team profile">
                 <li>
                     <a
                         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}
@@ -69,7 +70,7 @@ export default function ShareControls({ url, title, caption, cardUrl, cardFileNa
                         className={btn}
                     >
                         <Linkedin className="h-4 w-4" aria-hidden="true" />
-                        Share on LinkedIn
+                        <span><span className="max-sm:sr-only">Share on </span>LinkedIn</span>
                         <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                 </li>
@@ -82,12 +83,12 @@ export default function ShareControls({ url, title, caption, cardUrl, cardFileNa
                         className={btn}
                     >
                         <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                        Share on WhatsApp
+                        <span><span className="max-sm:sr-only">Share on </span>WhatsApp</span>
                         <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                 </li>
                 {canNativeShare && (
-                    <li>
+                    <li className="max-sm:order-last min-[360px]:max-sm:col-span-2">
                         <button type="button" onClick={nativeShare} className={btn}>
                             <Share2 className="h-4 w-4" aria-hidden="true" />
                             More options
@@ -97,7 +98,7 @@ export default function ShareControls({ url, title, caption, cardUrl, cardFileNa
                 <li>
                     <button type="button" onClick={() => copy(url, 'link')} className={btn}>
                         {copied === 'link' ? <Check className="h-4 w-4" aria-hidden="true" /> : <Link2 className="h-4 w-4" aria-hidden="true" />}
-                        {copied === 'link' ? 'Link copied' : 'Copy profile link'}
+                        {copied === 'link' ? 'Link copied' : <span>Copy <span className="max-sm:sr-only">profile </span>link</span>}
                     </button>
                 </li>
                 <li>
@@ -107,12 +108,12 @@ export default function ShareControls({ url, title, caption, cardUrl, cardFileNa
                     </button>
                 </li>
                 {cardUrl && (
-                    <li>
+                    <li className="max-sm:order-first min-[360px]:max-sm:col-span-2">
                         <a
                             href={cardUrl}
                             download={cardFileName}
                             onClick={() => trackEvent(GA4_EVENTS.RECOGNITION_CARD_DOWNLOAD, { ...analytics, content_type: 'recognition_card' })}
-                            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors motion-reduce:transition-none ${dark ? 'bg-gold-300 text-navy hover:bg-gold-200' : 'bg-navy text-white hover:bg-navy-raised'}`}
+                            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors motion-reduce:transition-none max-sm:w-full ${dark ? 'bg-gold-300 text-navy hover:bg-gold-200' : 'bg-navy text-white hover:bg-navy-raised'}`}
                         >
                             <Download className="h-4 w-4" aria-hidden="true" />
                             Download recognition card

@@ -8,6 +8,13 @@
  * published on the competition's winners and team pages (src/config/competitions/inspace.ts).
  * Leave a field empty when it has not been supplied; it is then left out, never filled in.
  */
+/** A team member as published: the name, and a LinkedIn profile only when one was supplied */
+export interface AwardRecipientMember {
+    name: string;
+    /** Canonical https://www.linkedin.com/in/<id> address, without tracking parameters */
+    linkedin?: string;
+}
+
 export interface AwardRecipient {
     /** Public team page address, /programs/…/teams/<slug>; keep it stable once published */
     slug: string;
@@ -17,7 +24,7 @@ export interface AwardRecipient {
     institution: string;
     /** Date (YYYY-MM-DD) EV Society confirmed the result */
     confirmedOn: string;
-    members: string[];
+    members: AwardRecipientMember[];
     link: { label: string; href: string } | null;
     /** The first photograph is the group photograph used on the winners and team pages */
     photos: { src: string; width: number; height: number; alt: string }[];
@@ -54,15 +61,17 @@ const MODEL_ROCKETRY_RECIPIENT: AwardRecipient = {
     teamCode: 'Rocketry-014',
     institution: '',
     confirmedOn: '2026-11-28',
+    // LinkedIn profiles supplied by the EV Society project owner on 30 Nov 2026 (share-link
+    // tracking parameters removed)
     members: [
-        'Meet Chaklasiya',
-        'Daivik Jajiya',
-        'Arya Patel',
-        'Nikhil Rathod',
-        'Aahna Patel',
-        'Yagna Patel',
-        'Sai Gaikwad',
-        'Meet Kacha',
+        { name: 'Meet Chaklasiya', linkedin: 'https://www.linkedin.com/in/meet-chaklasiya-a6b789352' },
+        { name: 'Daivik Jajiya', linkedin: 'https://www.linkedin.com/in/daivik-jajiya' },
+        { name: 'Arya Patel', linkedin: 'https://www.linkedin.com/in/arya-patel-293724352' },
+        { name: 'Nikhil Rathod', linkedin: 'https://www.linkedin.com/in/nikhil-rathod-1137a6395' },
+        { name: 'Aahna Patel', linkedin: 'https://www.linkedin.com/in/aahna-patel-a22668397' },
+        { name: 'Yagna Patel', linkedin: 'https://www.linkedin.com/in/yagna-patel-7603b6391' },
+        { name: 'Sai Gaikwad', linkedin: 'https://www.linkedin.com/in/sai-gaikwad-ab22a3391' },
+        { name: 'Meet Kacha', linkedin: 'https://www.linkedin.com/in/meet-kacha-28584a397' },
     ],
     // Canonical form of the supplied https://lnkd.in/p/dpw4EvyC short link
     link: {
