@@ -600,8 +600,8 @@
                 "Vector Search"
             ],
             "posterLinkURL": "https://www.evsociety.org/ongoing/OpenDesign/EV.ENGINEER_BatterySafetySystems/13Webinars/sneha-sidhwani_image-face-matching-next-gen-ai-ml-solution_poster.jpeg",
-            "youtubeURL": "",
-            "presentationURL": "",
+            "youtubeURL": "https://youtu.be/Nlrn014U2mM",
+            "presentationURL": "https://www.evsociety.org/ongoing/OpenDesign/EV.ENGINEER_BatterySafetySystems/12Presentation/ms-sneha-sidhwani_image-face-matching-next-gen-ai-ml-solution_ppt.pdf",
             "description": "Learn how VisualTrace delivers sub-second image search across millions of records by combining InsightFace, ResNet-50, and FAISS into an intelligent hybrid pipeline.",
             "reference": [
                 {
