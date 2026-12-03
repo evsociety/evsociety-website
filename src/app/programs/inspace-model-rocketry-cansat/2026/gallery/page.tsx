@@ -6,6 +6,7 @@ import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import ExpandableText from '@/components/ui/ExpandableText';
 import KeepCanSatTogether from '@/components/programs/KeepCanSatTogether';
 import GalleryExplorer from '@/components/gallery/GalleryExplorer';
+import AstroForgeCta from '@/components/programs/AstroForgeCta';
 import GalleryImage from '@/components/gallery/GalleryImage';
 import HeroCarousel from '@/components/gallery/HeroCarousel';
 import ShareButton from '@/components/gallery/ShareButton';
@@ -239,6 +240,13 @@ export default function Gallery2026Page() {
                         </p>
                     </div>
                     <GalleryExplorer model={gallery} />
+                </div>
+            </section>
+
+            {/* EV Society's own team, and its photographs from the IN-SPACe workshop */}
+            <section aria-labelledby="astroforge-cta-heading" className="pb-12 sm:pb-16 lg:pb-20">
+                <div className="container-custom">
+                    <AstroForgeCta headingId="astroforge-cta-heading" />
                 </div>
             </section>
 

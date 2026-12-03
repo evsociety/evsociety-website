@@ -31,6 +31,7 @@ export default function PhotoLightbox({
     onClose,
     onReadStory,
     context,
+    describe,
 }: {
     items: GPhoto[];
     index: number;
@@ -38,6 +39,8 @@ export default function PhotoLightbox({
     onClose: () => void;
     onReadStory?: (storyId: string) => void;
     context: (photo: GPhoto) => PhotoContext;
+    /** Galleries that are not LinkedIn sourced (team pages) supply their own label and source line */
+    describe?: (photo: GPhoto) => { eyebrow: string; source: string };
 }) {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const closeRef = useRef<HTMLButtonElement>(null);
@@ -270,6 +273,7 @@ export default function PhotoLightbox({
     };
 
     const kindLabel = KIND_LABELS[photo.kind];
+    const described = describe?.(photo);
     const strip = items.length > 1 ? stripWindow(index, count, 9) : [];
     const team = [teamName, institutionName].filter(Boolean).join(' · ');
     // Below 1024 px: hidden while the controls are hidden, and the details fold away unless Info is open
@@ -378,14 +382,13 @@ export default function PhotoLightbox({
                     <div id="viewer-details" className="relative mx-auto grid max-w-[1200px] gap-4 lg:grid-cols-[1fr_auto] lg:items-end max-lg:gap-3">
                         <div className="min-w-0 max-lg:pr-12">
                             <p className={`text-xs font-semibold uppercase tracking-[0.14em] text-primary-300 ${detail}`}>
-                                {kindLabel ? `${kindLabel} · ` : ''}
-                                {PHOTO_CATEGORY_LABELS[photo.category]}
+                                {described ? described.eyebrow : <>{kindLabel ? `${kindLabel} · ` : ''}{PHOTO_CATEGORY_LABELS[photo.category]}</>}
                             </p>
                             <h2 className={`mt-1 text-lg font-bold leading-snug text-white sm:text-xl max-lg:text-base ${infoOpen ? '' : 'max-lg:mt-0 max-lg:line-clamp-1'}`}>{photo.title}</h2>
                             {photo.alt !== photo.title && <p className={`mt-1 line-clamp-2 text-sm text-slate-300 ${infoOpen ? 'max-lg:line-clamp-none' : 'max-lg:hidden'}`}>{photo.alt}</p>}
                             {team && <p className={`mt-1.5 text-sm font-medium text-slate-200 ${detail}`}>{team}</p>}
                             <p className={`mt-1.5 text-xs text-slate-400 ${infoOpen ? '' : 'max-lg:mt-0.5 max-lg:line-clamp-1'}`}>
-                                Source: LinkedIn · Published by {photo.credit}
+                                {described ? described.source : <>Source: LinkedIn · Published by {photo.credit}</>}
                                 {photo.alsoSharedBy.length > 0 && <> · Also shared by {photo.alsoSharedBy.join(', ')}</>}
                             </p>
                         </div>

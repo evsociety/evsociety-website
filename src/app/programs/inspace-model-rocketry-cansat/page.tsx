@@ -17,10 +17,13 @@ import {
     Mail,
     Phone,
     RadioTower,
+    Rocket,
+    Sparkles,
     TriangleAlert,
     Trophy,
 } from 'lucide-react';
 import TrackedLink from '@/components/analytics/TrackedLink';
+import GalleryImage from '@/components/gallery/GalleryImage';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import SectionNav from '@/components/ui/SectionNav';
 import CarouselDots from '@/components/ui/CarouselDots';
@@ -30,6 +33,7 @@ import TrackView from '@/components/competitions/TrackView';
 import { competitionPaths } from '@/config/competitions';
 import { INSPACE_COMPETITION } from '@/config/competitions/inspace';
 import { SPACE_PROGRAM, recipientName, type AwardRecipient } from '@/data/programs/space-innovation/program.config';
+import { ASTROFORGE, WORKSHOP_PHOTOS } from '@/data/programs/space-innovation/astroforge';
 import { OG_IMAGE } from '@/config/site';
 
 const PAGE_PATH = SPACE_PROGRAM.href;
@@ -57,6 +61,7 @@ const scopeIcons = [Atom, TriangleAlert, RadioTower, Gauge];
 const pageSections = [
     { id: 'about', label: 'About' },
     { id: 'teams', label: 'Teams & winners' },
+    { id: 'astroforge', label: 'EV Society team' },
     { id: 'awards', label: 'Awards' },
     { id: 'development', label: 'Engineering development' },
     { id: 'timeline', label: 'Timeline' },
@@ -383,6 +388,108 @@ export default function SpaceInnovationProgramPage() {
                     <div className="mt-8 sm:mt-12">
                         <CompetitionJourneys competition={INSPACE_COMPETITION} mobileLayout="compact" />
                     </div>
+                </div>
+            </section>
+
+            {/* EV Society's own team in the competition */}
+            <section id="astroforge" className="scroll-mt-32 bg-off-white py-12 sm:py-20 lg:py-24" aria-labelledby="astroforge-heading">
+                <div className="container-custom">
+                    <div className="max-w-3xl">
+                        <Eyebrow>EV Society team</Eyebrow>
+                        <h2 id="astroforge-heading" className="mt-3 text-[1.625rem]/8 font-bold tracking-tight sm:text-4xl">
+                            EV Society’s team in the competition
+                        </h2>
+                        <p className="mt-3 text-base leading-relaxed text-gray-600 sm:mt-4 sm:text-lg">
+                            {ASTROFORGE.name} competes in the {ASTROFORGE.category} category. Having learnt to build a model rocket at IN-SPACe’s workshop,{' '}
+                            {ASTROFORGE.workshop.dates.label}, the team went on to start the startup {ASTROFORGE.startup.name}.
+                        </p>
+                    </div>
+
+                    <article className="mt-8 overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm sm:mt-12 lg:grid lg:grid-cols-12" aria-labelledby="astroforge-team-heading">
+                        <figure className="relative aspect-[4/3] bg-navy lg:col-span-7 lg:aspect-auto lg:min-h-[30rem]">
+                            <Image
+                                src={ASTROFORGE.photo.src}
+                                alt={ASTROFORGE.photo.alt}
+                                fill
+                                quality={85}
+                                sizes="(min-width: 1280px) 700px, (min-width: 1024px) 56vw, 100vw"
+                                className="object-cover"
+                            />
+                        </figure>
+
+                        <div className="p-5 sm:p-8 lg:col-span-5 lg:p-10">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-navy px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+                                <Rocket className="h-3.5 w-3.5 text-primary-300" aria-hidden="true" />
+                                {ASTROFORGE.category} · {ASTROFORGE.year}
+                            </span>
+                            <h3 id="astroforge-team-heading" className="mt-4 text-[1.375rem]/7 font-bold tracking-tight sm:mt-5 sm:text-3xl">{ASTROFORGE.name}</h3>
+                            <p className="mt-1 font-medium text-gray-700">{ASTROFORGE.institution}</p>
+                            <p className="mt-1 text-sm font-medium text-gray-500">
+                                IN-SPACe team <span className="font-mono">{ASTROFORGE.teamCode}</span>
+                            </p>
+                            <TrackedLink
+                                href={ASTROFORGE.startup.url}
+                                linkId="space_program_astroforge_stellrspace"
+                                useNextLink={false}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-gold-50 px-4 text-sm font-semibold text-gray-900 ring-1 ring-gold-200 transition-colors hover:ring-gold-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
+                            >
+                                <Sparkles className="h-4 w-4 shrink-0 text-gold-700" aria-hidden="true" />
+                                Started {ASTROFORGE.startup.name}
+                                <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                                <span className="sr-only"> (stellrspace.com, opens in a new tab)</span>
+                            </TrackedLink>
+
+                            <h4 className="mt-6 text-sm font-semibold uppercase tracking-wider text-gray-500">Team members ({ASTROFORGE.members.length})</h4>
+                            <ul className="mt-3 flex flex-wrap gap-2">
+                                {ASTROFORGE.members.map((member) => (
+                                    <li key={member.name} className="rounded-full bg-off-white px-3 py-1.5 text-sm font-medium text-gray-800 ring-1 ring-gray-200">
+                                        {member.name}
+                                    </li>
+                                ))}
+                            </ul>
+
+                            {/* A taste of the workshop gallery; the whole strip opens it */}
+                            <Link
+                                href={`${ASTROFORGE.href}#gallery`}
+                                className="group mt-6 grid grid-cols-4 gap-1.5 overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                            >
+                                {['electronics-practical', 'rocket-portrait-navy', 'mementos-and-rocket', 'iit-roorkee-campus-night'].map((id, index, ids) => {
+                                    const p = WORKSHOP_PHOTOS.find((photo) => photo.id === id)!;
+                                    return (
+                                        <span key={id} className="relative block aspect-square overflow-hidden rounded-lg bg-navy">
+                                            <GalleryImage photo={p} thumbOnly sizes="96px" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" style={p.focus ? { objectPosition: p.focus } : undefined} />
+                                            {index === ids.length - 1 && (
+                                                <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-navy/70 text-sm font-semibold text-white">
+                                                    +{WORKSHOP_PHOTOS.length - ids.length + 1}
+                                                </span>
+                                            )}
+                                        </span>
+                                    );
+                                })}
+                                <span className="sr-only">Workshop gallery: {WORKSHOP_PHOTOS.length} photographs</span>
+                            </Link>
+
+                            <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
+                                <Link
+                                    href={ASTROFORGE.href}
+                                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
+                                >
+                                    Meet {ASTROFORGE.name}
+                                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                                </Link>
+                                <Link
+                                    href={`${ASTROFORGE.href}#gallery`}
+                                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-gray-300 px-6 font-semibold text-gray-800 transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
+                                >
+                                    <Images className="h-4 w-4 shrink-0" aria-hidden="true" />
+                                    Workshop gallery
+                                    <span className="sr-only">: {ASTROFORGE.name}</span>
+                                </Link>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </section>
 

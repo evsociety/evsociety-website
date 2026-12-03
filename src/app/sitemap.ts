@@ -57,6 +57,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             priority: 0.7,
         },
         {
+            url: `${baseUrl}/programs/inspace-model-rocketry-cansat/teams/astroforge`,
+            lastModified: currentDate,
+            changeFrequency: 'monthly',
+            priority: 0.7,
+        },
+        {
             url: `${baseUrl}/programs/evto`,
             lastModified: currentDate,
             changeFrequency: 'weekly',

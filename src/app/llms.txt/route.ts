@@ -1,5 +1,6 @@
 import { CONTACT, EV_MEANING, ORGANISATION_DESCRIPTOR, SITE_DESCRIPTION, SITE_URL } from '@/config/site';
 import { SPACE_PROGRAM } from '@/data/programs/space-innovation/program.config';
+import { ASTROFORGE, WORKSHOP_PHOTOS } from '@/data/programs/space-innovation/astroforge';
 import { EVTO_PROGRAM_CONFIG } from '@/data/programs/evto/program.config';
 import { RESEARCH_DOMAINS } from '@/data/domains/researchDomains';
 import { SKILL_MATRIX_DATA } from '@/data/domains/skillMatrix';
@@ -41,6 +42,7 @@ export async function GET() {
         '',
         `- [${SPACE_PROGRAM.competitionTitle} — ${SPACE_PROGRAM.initiativeTitle}](${url(SPACE_PROGRAM.href)}): EV Society proposes an innovation award of ${SPACE_PROGRAM.awardAmount} and ${SPACE_PROGRAM.supportDuration} of engineering development support for each of the CAN-7USAT and Model Rocketry winning teams (${SPACE_PROGRAM.totalAwards} in total), with a proposed final demonstration on ${SPACE_PROGRAM.finalDeadline.label}. All of this is proposed and subject to confirmation. The competition itself is organized independently by IN-SPACe; EV Society's awards are its own initiative and are not endorsed by IN-SPACe. Official competition information: ${SPACE_PROGRAM.officialUrl}`,
         `- [IN-SPACe Model Rocketry/CAN-7USAT India Student Competition 2026 Gallery](${url(`${SPACE_PROGRAM.href}/2026/gallery`)}): Photographs and student, team and institution stories from the 2026 finale in Kushinagar (31 October to 3 November 2026), credited to their original LinkedIn publishers and curated independently by EV Society.`,
+        `- [${ASTROFORGE.name}: EV Society's ${ASTROFORGE.category} team, IN-SPACe ${ASTROFORGE.year}](${url(ASTROFORGE.href)}): EV Society's team (IN-SPACe team ${ASTROFORGE.teamCode}, ${ASTROFORGE.institution}) in the ${SPACE_PROGRAM.competitionTitle} ${ASTROFORGE.year}: its ${ASTROFORGE.members.length} members, its planned rocket architecture, and ${WORKSHOP_PHOTOS.length} photographs from IN-SPACe's ${ASTROFORGE.workshop.title} (${ASTROFORGE.workshop.dates.label}, ${ASTROFORGE.workshop.venueShort}). The team went on to start ${ASTROFORGE.startup.name} (${ASTROFORGE.startup.url}), a startup that ${ASTROFORGE.startup.summary}.`,
         `- [${EVTO_PROGRAM_CONFIG.title}](${url('/programs/evto')}): ${EVTO_PROGRAM_CONFIG.description}`,
         `- [Certified Electric Vertical Legal & Business Strategist (EVLBS™)](${url('/programs#evlbs')}): The gold standard for legal, regulatory, and business leaders mastering the legal, contractual, and intellectual property frameworks of the Electric Vertical (eVTOL) ecosystem.`,
         `- [All programs](${url('/programs')})`,
