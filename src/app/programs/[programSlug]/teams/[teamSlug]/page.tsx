@@ -67,6 +67,11 @@ export default async function TeamPage({ params }: Props) {
     const verifiedShort = verifiedOn ? new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${verifiedDate}T00:00:00Z`)) : '';
     const teamLinks = team.links ?? [];
     const analytics = { competition_id: competition.id, competition_year: team.year, category: recognition?.category.categoryId, team_slug: team.slug };
+    // "Faculty Advisors" when the team describes every mentor the same way, otherwise "Mentors"
+    const mentorRoles = [...new Set(team.mentors.map((m) => m.role ?? ''))];
+    const mentorHeading = mentorRoles.length === 1 && mentorRoles[0]
+        ? `${mentorRoles[0]}${team.mentors.length > 1 ? 's' : ''}`
+        : team.mentors.length === 1 ? 'Mentor' : 'Mentors';
     const categoryNames = recognition ? recognition.categoryLabel : team.categories.map((c) => categoryLabel(competition, c.categoryId)).join(' & ');
 
     const jsonLd = {
@@ -83,6 +88,7 @@ export default async function TeamPage({ params }: Props) {
             '@type': 'Organization',
             name: team.name,
             ...(team.teamCode ? { identifier: team.teamCode } : {}),
+            ...(team.college ? { parentOrganization: { '@type': 'CollegeOrUniversity', name: team.college } } : {}),
             ...(people.length ? { member: people.map((p) => ({ '@type': 'Person', name: p.name, ...(p.linkedin ? { sameAs: [p.linkedin] } : {}) })) } : {}),
         },
         ...(team.teamPhoto ? { primaryImageOfPage: { '@type': 'ImageObject', contentUrl: `${SITE_URL}${team.teamPhoto.url}`, caption: team.teamPhoto.alt, ...(team.teamPhoto.width ? { width: team.teamPhoto.width, height: team.teamPhoto.height } : {}) } } : {}),
@@ -283,9 +289,13 @@ export default async function TeamPage({ params }: Props) {
                 )}
 
                 {team.mentors.length > 0 && (
-                    <section aria-labelledby="mentors-heading" className="mt-12">
-                        <h2 id="mentors-heading" className="text-2xl font-bold tracking-tight">{team.mentors.length === 1 ? 'Mentor' : 'Mentors'}</h2>
-                        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    <section aria-labelledby="mentors-heading" className="mt-12 lg:mt-16">
+                        <h2 id="mentors-heading" className="flex items-center gap-2.5 text-2xl font-bold tracking-tight sm:text-3xl">
+                            <GraduationCap className="h-6 w-6 text-primary" aria-hidden="true" />
+                            {mentorHeading}
+                        </h2>
+                        {team.college && <p className="mt-2 text-gray-600">{team.college}</p>}
+                        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                             {team.mentors.map((m, i) => <li key={`${m.name}-${i}`}><MentorCard mentor={m} /></li>)}
                         </ul>
                     </section>

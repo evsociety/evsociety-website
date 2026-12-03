@@ -15,6 +15,14 @@ export interface AwardRecipientMember {
     linkedin?: string;
 }
 
+/** A faculty advisor or mentor the team itself names publicly */
+export interface AwardRecipientMentor {
+    name: string;
+    /** How the team describes the person, e.g. "Faculty Advisor" */
+    role: string;
+    institution: string;
+}
+
 export interface AwardRecipient {
     /** Public team page address, /programs/…/teams/<slug>; keep it stable once published */
     slug: string;
@@ -25,6 +33,7 @@ export interface AwardRecipient {
     /** Date (YYYY-MM-DD) EV Society confirmed the result */
     confirmedOn: string;
     members: AwardRecipientMember[];
+    mentors?: AwardRecipientMentor[];
     link: { label: string; href: string } | null;
     /** The first photograph is the group photograph used on the winners and team pages */
     photos: { src: string; width: number; height: number; alt: string }[];
@@ -59,7 +68,9 @@ const MODEL_ROCKETRY_RECIPIENT: AwardRecipient = {
     year: 2026,
     teamName: 'Team Dyaus',
     teamCode: 'Rocketry-014',
-    institution: '',
+    // Institution and faculty advisors as named in the team's own LinkedIn post (link below);
+    // added at the EV Society project owner's request on 2 Dec 2026
+    institution: 'Institute of Technology, Nirma University',
     confirmedOn: '2026-11-28',
     // LinkedIn profiles supplied by the EV Society project owner on 30 Nov 2026 (share-link
     // tracking parameters removed)
@@ -72,6 +83,12 @@ const MODEL_ROCKETRY_RECIPIENT: AwardRecipient = {
         { name: 'Yagna Patel', linkedin: 'https://www.linkedin.com/in/yagna-patel-7603b6391' },
         { name: 'Sai Gaikwad', linkedin: 'https://www.linkedin.com/in/sai-gaikwad-ab22a3391' },
         { name: 'Meet Kacha', linkedin: 'https://www.linkedin.com/in/meet-kacha-28584a397' },
+    ],
+    mentors: [
+        { name: 'Absar Lakdawala', role: 'Faculty Advisor', institution: 'Institute of Technology, Nirma University' },
+        { name: 'Dhaval Shah', role: 'Faculty Advisor', institution: 'Institute of Technology, Nirma University' },
+        { name: 'Bhupendra Fataniya', role: 'Faculty Advisor', institution: 'Institute of Technology, Nirma University' },
+        { name: 'Dr. Chintan Patel', role: 'Faculty Advisor', institution: 'Institute of Technology, Nirma University' },
     ],
     // Canonical form of the supplied https://lnkd.in/p/dpw4EvyC short link
     link: {

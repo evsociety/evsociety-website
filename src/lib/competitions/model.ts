@@ -154,6 +154,8 @@ export interface PublicPerson {
 
 export interface PublicMentor {
     name: string;
+    /** The team's own description, e.g. "Faculty Advisor"; only on teams EV Society publishes from code */
+    role?: string;
     institution: string;
     linkedin: string | null;
     photoUrl: string | null;

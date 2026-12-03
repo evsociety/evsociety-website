@@ -22,7 +22,7 @@ function recipientTeam(categoryId: string, recipient: AwardRecipient): PublicTea
         categories: [{ categoryId, participationVerified: true, winnerVerified: true, achievement: '', verifiedAt: recipient.confirmedOn, officialResultUrl: '' }],
         leader: null,
         members: recipient.members.map(person),
-        mentors: [],
+        mentors: (recipient.mentors ?? []).map((m) => ({ name: m.name, role: m.role, institution: m.institution, linkedin: null, photoUrl: null })),
         links: recipient.link ? [recipient.link] : [],
     };
 }

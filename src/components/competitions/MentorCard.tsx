@@ -8,7 +8,7 @@ export default function MentorCard({ mentor }: { mentor: PublicMentor }) {
             <ProfilePhoto name={mentor.name} src={mentor.photoUrl} size="sm" />
             <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold text-gray-900" title={mentor.name}>{mentor.name}</p>
-                <p className="truncate text-xs text-gray-500" title={mentor.institution || undefined}>{mentor.institution || 'Mentor'}</p>
+                <p className="truncate text-xs text-gray-500" title={mentor.institution || undefined}>{mentor.role || mentor.institution || 'Mentor'}</p>
             </div>
             <ContactLinks name={mentor.name} linkedin={mentor.linkedin} />
         </div>

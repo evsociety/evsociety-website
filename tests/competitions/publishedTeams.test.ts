@@ -77,6 +77,7 @@ describe('teams published from code', () => {
             expect(team.categories.every((c) => /^\d{4}-\d{2}-\d{2}$/.test(c.verifiedAt))).toBe(true);
             if (team.teamPhoto) expect(existsSync(path.join(process.cwd(), 'public', team.teamPhoto.url))).toBe(true);
             for (const link of team.links ?? []) expect(link.href).toMatch(/^https:\/\//);
+            for (const mentor of team.mentors) expect(mentor.name.trim()).not.toBe('');
             // Member profiles: canonical LinkedIn addresses only, never share-link tracking parameters
             for (const person of [...(team.leader ? [team.leader] : []), ...team.members]) {
                 if (person.linkedin) expect(person.linkedin).toMatch(/^https:\/\/www\.linkedin\.com\/in\/[A-Za-z0-9-]+$/);
